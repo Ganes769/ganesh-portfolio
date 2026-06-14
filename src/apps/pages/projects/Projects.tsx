@@ -13,43 +13,65 @@ interface Project {
 export default function Projects() {
   const projects: Project[] = [
     {
-      title: "DevPilot Repository Assistant",
+      title: "WikiMasters",
       description:
-        "FastAPI-based repository assistant that scans source files, chunks content, generates embeddings, stores vectors in Qdrant, and answers natural-language codebase questions using Ollama.",
+        "Full-stack knowledge-sharing platform to create, share, and discover articles with a rich Markdown editor, file uploads, user auth, and real-time tracking.",
       technologies: [
-        "FastAPI",
-        "Pydantic",
-        "Qdrant",
-        "sentence-transformers",
-        "Ollama",
-
-        "AI",
-        "LLM",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Markdown",
+        "PostgreSQL",
       ],
+      githubUrl: "https://github.com/Ganes769/wikimasters",
+      liveUrl: "https://wikimasters-eight.vercel.app",
       highlights: [
-        "Built end-to-end indexing flow for scanning, safe file reading, chunking, embedding, and vector storage",
-        "Implemented semantic retrieval with score filtering and contextual answering through Ollama",
-        "Created CLI commands to index repositories and ask questions directly from terminal",
-        "Added source-aware responses that return answer text with relevant file references",
+        "Rich Markdown editor for creating and publishing articles",
+        "User authentication and file upload support",
+        "Real-time article tracking and discovery",
+        "Built with Next.js 16 and React 19 full-stack architecture",
       ],
     },
     {
-      title: "Cloudinary-like Image Processing Backend",
+      title: "DevPilot",
       description:
-        "Backend service for authenticated image upload, transformation, and retrieval with metadata, pagination, and multi-format delivery.",
+        "AI-powered dev tool (MVP) that indexes a codebase, stores embeddings in Qdrant, and answers natural-language questions about your code using a local LLM via RAG.",
+      technologies: [
+        "Python",
+        "FastAPI",
+        "Qdrant",
+        "Ollama",
+        "RAG",
+        "CLI",
+      ],
+      githubUrl: "https://github.com/Ganes769/dev-pilot",
+      highlights: [
+        "End-to-end indexing: scan, chunk, embed, and store vectors in Qdrant",
+        "Semantic retrieval with contextual answers from Ollama",
+        "CLI to index repositories and ask questions from the terminal",
+        "Source-aware answers with relevant file references",
+      ],
+    },
+    {
+      title: "Image Processing API",
+      description:
+        "Production-ready REST API for uploading, transforming, and managing images with secure JWT auth, Cloudinary storage, and real-time transforms.",
       technologies: [
         "Node.js",
         "Express",
+        "Sharp",
+        "Cloudinary",
+        "PostgreSQL",
+        "Drizzle ORM",
         "JWT",
-        "Image Processing",
-        "Cloud Storage",
-        "REST API",
       ],
+      githubUrl: "https://github.com/Ganes769/image-processing",
+      liveUrl: "https://image-processing-pink.vercel.app",
       highlights: [
-        "Implemented secure user authentication with sign-up, login, and JWT-protected endpoints",
-        "Built upload and list APIs with image metadata and paginated responses",
-        "Supported transformations including resize, crop, rotate, watermark, filters, and format conversion",
-        "Improved reliability with validation, error handling, caching, and rate limiting",
+        "Secure user registration and login with JWT-protected endpoints",
+        "Image upload, metadata storage, and paginated retrieval APIs",
+        "On-demand transforms: resize, crop, rotate, filters, and format conversion",
+        "PostgreSQL persistence with Drizzle ORM and Cloudinary cloud storage",
       ],
     },
     {
