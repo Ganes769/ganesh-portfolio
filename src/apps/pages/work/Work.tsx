@@ -5,7 +5,7 @@ export default function Work() {
     {
       company: {
         name: "Skillrank.io",
-        duration: "Dec 2024 - Present",
+        duration: "Dec 2024 - Dec 2025",
         role: "Software Engineer",
       },
       contribute: [

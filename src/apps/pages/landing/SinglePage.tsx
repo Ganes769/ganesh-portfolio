@@ -96,13 +96,7 @@ const projects: Project[] = [
     description:
       "Full-stack platform to create, share, and discover articles with a beautiful Markdown editor, file uploads, user auth, and real-time tracking — built to make knowledge sharing simple and accessible.",
     type: "Full-stack",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Markdown",
-      "PostgreSQL",
-    ],
+    technologies: ["Next.js", "React", "TypeScript", "Markdown", "PostgreSQL"],
     highlights: [
       "Rich Markdown editor for creating and publishing articles",
       "User authentication and file upload support",
@@ -119,14 +113,7 @@ const projects: Project[] = [
     description:
       "MVP dev tool inspired by Copilot and Cursor: index a codebase, store embeddings in Qdrant, and ask natural-language questions — e.g. “Where is bubble sort implemented?” — answered with your own source code.",
     type: "Full-stack",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "Qdrant",
-      "Ollama",
-      "RAG",
-      "CLI",
-    ],
+    technologies: ["Python", "FastAPI", "Qdrant", "Ollama", "RAG", "CLI"],
     highlights: [
       "End-to-end indexing: scan, chunk, embed, and store vectors in Qdrant",
       "Semantic retrieval with contextual answers from a local LLM (Ollama)",
