@@ -12,8 +12,18 @@
   button,
   input,
   textarea,
-  select {
-    @apply font-sans;
+  select,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  span,
+  a {
+    @apply text-black;
   }
 }
 
@@ -22,6 +32,19 @@ body {
   min-height: 100vh;
   background-color: #f4f6f9;
   color: #000000;
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select,
+  body.custom-cursor-active label,
+  body.custom-cursor-active summary {
+    cursor: none !important;
+  }
 }
 
 /* :root {

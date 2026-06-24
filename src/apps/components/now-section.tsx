@@ -32,13 +32,13 @@ export default function NowSection() {
       aria-label="Current time and availability"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">
+        <p className="text-sm text-black uppercase tracking-wider mb-1">
           {dayName} · London
         </p>
         <p className="text-2xl sm:text-3xl font-bold text-black tabular-nums">
           {timeString}
         </p>
-        <p className="mt-2 text-sm text-gray-600">{STATUS}</p>
+        <p className="mt-2 text-sm text-black">{STATUS}</p>
       </div>
     </section>
   );

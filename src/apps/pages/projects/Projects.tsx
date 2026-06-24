@@ -104,7 +104,7 @@ export default function Projects() {
     <Container>
       <div>
         <p className="text-2xl leading-1 mb-3 capitalize ml-1">Projects</p>
-        <p className="mb-6 text-gray-600">
+        <p className="mb-6 text-black">
           A collection of projects I've worked on, demonstrating my technical
           skills and problem-solving abilities.
         </p>
@@ -116,7 +116,7 @@ export default function Projects() {
               className="border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-shadow duration-300"
             >
               <div className="flex justify-between items-start mb-3">
-                <h3 className="text-xl font-semibold text-gray-800">
+                <h3 className="text-xl font-semibold text-black">
                   {project.title}
                 </h3>
                 <div className="flex gap-3">
@@ -125,7 +125,7 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-blue-600 transition-colors"
+                      className="text-black hover:text-blue-600 transition-colors"
                       aria-label="GitHub Repository"
                     >
                       <FaGithub size={20} />
@@ -136,7 +136,7 @@ export default function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-blue-600 transition-colors"
+                      className="text-black hover:text-blue-600 transition-colors"
                       aria-label="Live Demo"
                     >
                       <FaExternalLinkAlt size={18} />
@@ -145,7 +145,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              <p className="text-gray-700 mb-3">{project.description}</p>
+              <p className="text-black mb-3">{project.description}</p>
 
               <div className="flex flex-wrap gap-2 mb-3">
                 {project.technologies.map((tech, techIndex) => (
@@ -159,10 +159,10 @@ export default function Projects() {
               </div>
 
               <div className="mt-3">
-                <p className="font-semibold text-gray-700 mb-2">
+                <p className="font-semibold text-black mb-2">
                   Key Highlights:
                 </p>
-                <ul className="list-disc list-inside space-y-1 text-gray-600">
+                <ul className="list-disc list-inside space-y-1 text-black">
                   {project.highlights.map((highlight, highlightIndex) => (
                     <li key={highlightIndex} className="text-sm">
                       {highlight}

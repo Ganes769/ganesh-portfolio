@@ -36,7 +36,7 @@ export default function Work() {
         <p className="text-2xl leading-1 mb-3 capitalize ml-1">
           Work Experience
         </p>
-        <p className="mb-6 text-gray-600">
+        <p className="mb-6 text-black">
           Professional experience building scalable web applications and mobile
           solutions.
         </p>

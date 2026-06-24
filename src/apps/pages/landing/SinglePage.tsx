@@ -4,6 +4,7 @@ import GridContainer from "@components/grid-container";
 import TimeLine from "@components/timeline";
 import { SocialLink } from "@components/social-links";
 import ScrollFadeInUp from "@components/scroll-fade-in-up";
+import HeroBackground from "@components/hero-background";
 import {
   dataBase,
   otherTools,
@@ -25,13 +26,13 @@ const SECTION_IDS = {
 } as const;
 
 const PROFESSIONAL_SUMMARY =
-  "Early-Career Software Engineer with experience building web and mobile applications using React/Next.js and TypeScript. Seeking a graduate or junior role where I can contribute to reliable, user-focused software, integrate REST APIs, follow established engineering practices, and continue developing professional software development skills within a collaborative team.";
+  "Having recently graduated with an MSc in Computer Science with experience in React, TypeScript, and frontend design, I am seeking internship roles in Software Engineering. I have the right to work in the UK.";
 
 const workExperience = [
   {
     company: {
       name: "Skillrank.io",
-      duration: "Dec 2024 – Present",
+      duration: "Dec 2024 – Dec 2025",
       role: "Software Engineer",
     },
     contribute: [
@@ -242,54 +243,49 @@ export default function SinglePage() {
       {/* Intro */}
       <section
         id={SECTION_IDS.intro}
-        className="min-h-[90vh] flex items-center justify-center px-4 pt-6 pb-12 sm:pt-8 sm:pb-16 bg-hero-studio border-b border-portfolio-border"
+        className="relative overflow-hidden min-h-[calc(100dvh-3.5rem)] flex items-center justify-center px-4 pt-2 pb-8 sm:pt-4 sm:pb-10 border-b border-portfolio-border"
       >
-        <Container className="!m-0 !p-4 sm:!p-6 md:!mx-auto max-w-4xl !pt-2 sm:!pt-4">
-          <div className="flex flex-col items-center text-center -mt-4 sm:-mt-6">
+        <HeroBackground />
+        <Container className="relative z-10 !m-0 !p-3 sm:!p-5 md:!mx-auto max-w-4xl !pt-1 sm:!pt-2">
+          <div className="flex flex-col items-center text-center">
             <ScrollFadeInUp duration={0.7} offsetY={20}>
-              <div className="w-full flex justify-center mb-6">
+              <div className="w-full flex justify-center mb-2">
                 <img
                   src={Profile}
                   alt="Ganesh Gnawali"
-                  className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 object-cover object-center rounded-full border-4 border-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
+                  className="w-60 h-60 sm:w-64 sm:h-64 md:w-72 md:h-72 object-cover object-center rounded-full border-4 border-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
                 />
               </div>
             </ScrollFadeInUp>
             <ScrollFadeInUp delay={0.1} duration={0.6} offsetY={16}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-black">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-black">
                 Ganesh Gnawali
                 <br />
-                <span className="text-black font-normal text-2xl sm:text-3xl md:text-4xl mt-2 block">
+                <span className="text-black font-normal text-xl sm:text-2xl md:text-3xl mt-1 block">
                   Software Engineer
                 </span>
               </h1>
             </ScrollFadeInUp>
             <ScrollFadeInUp delay={0.15} duration={0.6} offsetY={16}>
-              <p className="mt-4 text-black text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="mt-2 text-black text-sm sm:text-base leading-snug max-w-xl">
                 {PROFESSIONAL_SUMMARY}
               </p>
             </ScrollFadeInUp>
-            <ScrollFadeInUp delay={0.2} duration={0.6} offsetY={16}>
-              <p className="mt-3 text-black text-sm sm:text-base max-w-xl">
-                Building scalable web & mobile solutions · Based in the UK ·
-                Seeking early-career and graduate roles
-              </p>
-            </ScrollFadeInUp>
             <ScrollFadeInUp delay={0.3} duration={0.5}>
-              <div className="mt-2 mb-4">
+              <div className="mt-2 mb-2">
                 <SocialLink SocialData={socialLinks} />
               </div>
             </ScrollFadeInUp>
             <div className="flex flex-nowrap justify-center items-center gap-3 sm:gap-4">
               <a
                 href={`#${SECTION_IDS.contact}`}
-                className="shrink-0 px-5 py-2.5 rounded-lg bg-slate-800 text-white font-medium hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
+                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-black text-black bg-white/80 font-medium hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
               >
                 Get in touch
               </a>
               <button
                 onClick={handleDownloadCV}
-                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-slate-300 text-black font-medium hover:border-slate-700 hover:bg-white/70 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
+                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-black text-black bg-transparent font-medium hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
               >
                 Download CV
               </button>
@@ -376,9 +372,7 @@ export default function SinglePage() {
       </section>
 
       {/* Experience & Education */}
-      <section
-        className="py-12 sm:py-16 bg-portfolio-section border-b border-portfolio-border"
-      >
+      <section className="py-12 sm:py-16 bg-portfolio-section border-b border-portfolio-border">
         <Container>
           <ScrollFadeInUp>
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">

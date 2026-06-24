@@ -13,7 +13,7 @@ export default function About() {
       <div>
         <div className="mb-5">
           <p className="text-3xl leading-1">Hi, I'm Ganesh Gnawali</p>
-          <span className="font-light text-gray-600">
+          <span className="font-light text-black">
             Software Engineering Intern | Building Scalable Web Applications
           </span>
           🇳🇵 🇬🇧

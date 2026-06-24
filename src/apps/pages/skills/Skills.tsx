@@ -63,29 +63,29 @@ export default function Skills() {
           <p className="font-semibold text-xl mb-4">Professional Skills</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-2">Problem Solving</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-black mb-2">Problem Solving</h4>
+              <p className="text-sm text-black">
                 Analytical approach to debugging and optimising code performance,
                 with experience tackling complex technical challenges.
               </p>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-2">Team Collaboration</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-black mb-2">Team Collaboration</h4>
+              <p className="text-sm text-black">
                 Strong communication skills with experience working in Agile teams,
                 participating in code reviews, and pair programming sessions.
               </p>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-2">Continuous Learning</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-black mb-2">Continuous Learning</h4>
+              <p className="text-sm text-black">
                 Committed to professional development through technical reading,
                 online courses, and staying updated with industry trends.
               </p>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-800 mb-2">Attention to Detail</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-black mb-2">Attention to Detail</h4>
+              <p className="text-sm text-black">
                 Meticulous approach to code quality, testing, and documentation,
                 ensuring robust and maintainable solutions.
               </p>

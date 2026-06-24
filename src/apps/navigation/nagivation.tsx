@@ -20,7 +20,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-14 sm:h-16">
           <a
             href={`#${SECTION_IDS.intro}`}
-            className="text-lg font-semibold text-black hover:text-black/70 transition-colors duration-200"
+            className="text-lg font-semibold text-black hover:opacity-70 transition-colors duration-200"
             onClick={handleNavClick}
           >
             Ganesh Gnawali
@@ -31,7 +31,7 @@ export default function Navigation() {
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3 py-2 rounded-lg text-black hover:text-black hover:bg-slate-200/60 font-medium text-sm transition-colors duration-200"
+                className="px-3 py-2 rounded-lg text-black hover:bg-slate-200/60 font-medium text-sm transition-colors duration-200"
               >
                 {item.label}
               </a>
@@ -85,7 +85,7 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               onClick={handleNavClick}
-              className="px-4 py-3 rounded-lg text-black hover:bg-slate-200/60 hover:text-black font-medium transition-all duration-200"
+              className="px-4 py-3 rounded-lg text-black hover:bg-slate-200/60 font-medium transition-all duration-200"
               style={{
                 transitionDelay: mobileOpen ? `${i * 40}ms` : "0ms",
                 opacity: mobileOpen ? 1 : 0,
