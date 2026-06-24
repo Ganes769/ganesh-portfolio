@@ -251,7 +251,7 @@ export default function SinglePage() {
                 <img
                   src={Profile}
                   alt="Ganesh Gnawali"
-                  className="w-40 h-40 sm:w-52 sm:h-52 object-cover object-center rounded-full border-4 border-black shadow-lg"
+                  className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 object-cover object-center rounded-full border-4 border-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
                 />
               </div>
             </ScrollFadeInUp>
