@@ -2,13 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    @apply font-sans antialiased text-black;
+    scroll-behavior: smooth;
+  }
+
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    @apply font-sans;
+  }
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
+  background-color: #f4f6f9;
+  color: #000000;
 }
 
 /* :root {

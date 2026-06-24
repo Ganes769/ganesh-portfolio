@@ -17,12 +17,12 @@ export default function TimeLine({ company, contribute }: TimeLineProps) {
       <div className="grow min-w-0 pb-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
           <span className="font-bold text-black">{company.name}</span>
-          <span className="text-xs text-gray-500 whitespace-nowrap">{company.duration}</span>
+          <span className="text-xs text-black whitespace-nowrap">{company.duration}</span>
         </div>
-        <p className="text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+        <p className="text-xs font-medium text-black uppercase tracking-wide mb-2">
           {company.role}
         </p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">
+        <ul className="list-disc list-inside space-y-1 text-sm text-black">
           {contribute.map((item, index) => (
             <li key={index}>{item}</li>
           ))}

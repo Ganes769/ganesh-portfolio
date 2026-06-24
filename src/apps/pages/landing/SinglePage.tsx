@@ -242,7 +242,7 @@ export default function SinglePage() {
       {/* Intro */}
       <section
         id={SECTION_IDS.intro}
-        className="min-h-[90vh] flex items-center justify-center px-4 pt-6 pb-12 sm:pt-8 sm:pb-16 bg-white border-b border-gray-200"
+        className="min-h-[90vh] flex items-center justify-center px-4 pt-6 pb-12 sm:pt-8 sm:pb-16 bg-hero-studio border-b border-portfolio-border"
       >
         <Container className="!m-0 !p-4 sm:!p-6 md:!mx-auto max-w-4xl !pt-2 sm:!pt-4">
           <div className="flex flex-col items-center text-center -mt-4 sm:-mt-6">
@@ -259,18 +259,18 @@ export default function SinglePage() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-black">
                 Ganesh Gnawali
                 <br />
-                <span className="text-gray-600 font-normal text-2xl sm:text-3xl md:text-4xl mt-2 block">
+                <span className="text-black font-normal text-2xl sm:text-3xl md:text-4xl mt-2 block">
                   Software Engineer
                 </span>
               </h1>
             </ScrollFadeInUp>
             <ScrollFadeInUp delay={0.15} duration={0.6} offsetY={16}>
-              <p className="mt-4 text-gray-700 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="mt-4 text-black text-base sm:text-lg leading-relaxed max-w-2xl">
                 {PROFESSIONAL_SUMMARY}
               </p>
             </ScrollFadeInUp>
             <ScrollFadeInUp delay={0.2} duration={0.6} offsetY={16}>
-              <p className="mt-3 text-gray-500 text-sm sm:text-base max-w-xl">
+              <p className="mt-3 text-black text-sm sm:text-base max-w-xl">
                 Building scalable web & mobile solutions · Based in the UK ·
                 Seeking early-career and graduate roles
               </p>
@@ -283,13 +283,13 @@ export default function SinglePage() {
             <div className="flex flex-nowrap justify-center items-center gap-3 sm:gap-4">
               <a
                 href={`#${SECTION_IDS.contact}`}
-                className="shrink-0 px-5 py-2.5 rounded-lg bg-black text-white font-medium hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 transition-colors"
+                className="shrink-0 px-5 py-2.5 rounded-lg bg-slate-800 text-white font-medium hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
               >
                 Get in touch
               </a>
               <button
                 onClick={handleDownloadCV}
-                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-gray-300 text-black font-medium hover:border-black hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 transition-colors"
+                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-slate-300 text-black font-medium hover:border-slate-700 hover:bg-white/70 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
               >
                 Download CV
               </button>
@@ -303,14 +303,14 @@ export default function SinglePage() {
       {/* Skills */}
       <section
         id={SECTION_IDS.skills}
-        className="py-12 sm:py-16 bg-white border-b border-gray-200"
+        className="py-12 sm:py-16 bg-portfolio-page border-b border-portfolio-border"
       >
         <Container>
           <ScrollFadeInUp>
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
               Technical skills
             </h2>
-            <p className="text-gray-600 mb-8 max-w-2xl">
+            <p className="text-black mb-8 max-w-2xl">
               Frontend-focused with React and TypeScript, plus experience across
               the stack. Relevant for UK graduate and junior roles.
             </p>
@@ -364,10 +364,10 @@ export default function SinglePage() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="bg-white p-4 rounded-lg border border-gray-200"
+                  className="bg-white p-4 rounded-lg border border-portfolio-border shadow-sm"
                 >
                   <h4 className="font-bold text-black mb-1">{item.title}</h4>
-                  <p className="text-sm text-gray-600">{item.desc}</p>
+                  <p className="text-sm text-black">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -377,15 +377,14 @@ export default function SinglePage() {
 
       {/* Experience & Education */}
       <section
-        id={SECTION_IDS.experience}
-        className="py-12 sm:py-16 bg-white border-b border-gray-200"
+        className="py-12 sm:py-16 bg-portfolio-section border-b border-portfolio-border"
       >
         <Container>
           <ScrollFadeInUp>
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
               Experience
             </h2>
-            <p className="text-gray-600 mb-8">
+            <p className="text-black mb-8">
               Professional experience building scalable web and mobile
               applications.
             </p>
@@ -403,7 +402,7 @@ export default function SinglePage() {
               <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
                 Education
               </h2>
-              <p className="text-gray-600 mb-8">
+              <p className="text-black mb-8">
                 Academic background in computer science and software
                 development.
               </p>
@@ -422,7 +421,7 @@ export default function SinglePage() {
       {/* Projects */}
       <section
         id={SECTION_IDS.projects}
-        className="py-14 sm:py-20 bg-white border-b border-gray-200 overflow-hidden"
+        className="py-14 sm:py-20 bg-portfolio-section border-b border-portfolio-border overflow-hidden"
       >
         <Container className="max-w-5xl">
           <ScrollFadeInUp>
@@ -430,7 +429,7 @@ export default function SinglePage() {
               <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
                 Projects
               </h2>
-              <p className="text-gray-600 max-w-xl text-sm sm:text-base leading-relaxed">
+              <p className="text-black max-w-xl text-sm sm:text-base leading-relaxed">
                 Hands-on work across web, mobile, and full-stack.
               </p>
             </div>
@@ -438,15 +437,15 @@ export default function SinglePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {projects.map((project, index) => (
               <ScrollFadeInUp key={index} delay={index * 0.06}>
-                <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-300 overflow-hidden">
+                <article className="group h-full flex flex-col bg-white rounded-xl border border-portfolio-border shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 overflow-hidden">
                   <div className="flex flex-col h-full p-5 sm:p-6 border-l-4 border-l-black">
                     <div className="flex items-start justify-between gap-3 mb-3">
-                      <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 border border-gray-200 rounded px-2 py-1">
+                      <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-black border border-gray-200 rounded px-2 py-1">
                         {project.type}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
                         {project.metric && (
-                          <span className="text-xs font-bold text-gray-600 bg-gray-100 px-2 py-1 rounded">
+                          <span className="text-xs font-bold text-black bg-gray-100 px-2 py-1 rounded">
                             {project.metric}
                           </span>
                         )}
@@ -455,7 +454,7 @@ export default function SinglePage() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
+                            className="p-2 rounded-lg text-black hover:text-black hover:bg-gray-100 transition-colors"
                             aria-label="GitHub"
                           >
                             <FaGithub size={16} />
@@ -466,7 +465,7 @@ export default function SinglePage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
+                            className="p-2 rounded-lg text-black hover:text-black hover:bg-gray-100 transition-colors"
                             aria-label="Live site"
                           >
                             <FaExternalLinkAlt size={14} />
@@ -474,13 +473,13 @@ export default function SinglePage() {
                         )}
                       </div>
                     </div>
-                    <h3 className="font-bold text-black text-lg sm:text-xl leading-snug mb-1 group-hover:text-gray-800 transition-colors">
+                    <h3 className="font-bold text-black text-lg sm:text-xl leading-snug mb-1 group-hover:text-black transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-gray-500 text-xs sm:text-sm font-medium mb-3">
+                    <p className="text-black text-xs sm:text-sm font-medium mb-3">
                       {project.tagline}
                     </p>
-                    <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-grow">
+                    <p className="text-black text-sm leading-relaxed mb-4 flex-grow">
                       {project.description}
                     </p>
                     {project.highlights.length > 0 && (
@@ -488,7 +487,7 @@ export default function SinglePage() {
                         {project.highlights.slice(0, 2).map((h, i) => (
                           <li
                             key={i}
-                            className="flex gap-2 text-xs sm:text-sm text-gray-600"
+                            className="flex gap-2 text-xs sm:text-sm text-black"
                           >
                             <span
                               className="text-black shrink-0 mt-0.5"
@@ -505,7 +504,7 @@ export default function SinglePage() {
                       {project.technologies.map((tech, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 text-gray-800 border border-gray-200"
+                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 text-black border border-gray-200"
                         >
                           {tech}
                         </span>
@@ -522,14 +521,14 @@ export default function SinglePage() {
       {/* Contact */}
       <section
         id={SECTION_IDS.contact}
-        className="py-12 sm:py-16 bg-white border-b border-gray-200"
+        className="py-12 sm:py-16 bg-portfolio-page border-b border-portfolio-border"
       >
         <Container>
           <ScrollFadeInUp>
             <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
               Get in touch
             </h2>
-            <p className="text-gray-600 mb-8 max-w-xl">
+            <p className="text-black mb-8 max-w-xl">
               I'm open to early-career and graduate software engineering roles
               in the UK. Reach out via email or LinkedIn.
             </p>
@@ -545,13 +544,13 @@ export default function SinglePage() {
                       : "_blank"
                   }
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-4 sm:p-5 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-300 group"
+                  className="flex items-start gap-4 p-4 sm:p-5 bg-white rounded-xl border border-portfolio-border shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 group"
                 >
                   <span className="shrink-0 p-2 rounded-lg bg-gray-100 text-black group-hover:bg-gray-200 transition-colors">
                     {item.icon}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-0.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-black mb-0.5">
                       {item.label}
                     </p>
                     <p className="text-sm font-medium text-black break-all">
@@ -564,8 +563,8 @@ export default function SinglePage() {
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <SocialLink SocialData={socialLinks} />
             </div>
-            <div className="mt-8 pt-8 border-t border-gray-200">
-              <p className="text-gray-600 text-sm">
+            <div className="mt-8 pt-8 border-t border-portfolio-border">
+              <p className="text-black text-sm">
                 UK-based · Right to work in the UK · Available for remote and
                 hybrid roles
               </p>

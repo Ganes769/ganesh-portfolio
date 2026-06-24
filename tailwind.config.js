@@ -6,6 +6,21 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        portfolio: {
+          page: "#f4f6f9",
+          section: "#eef2f6",
+          muted: "#64748b",
+          border: "#d8e0e8",
+        },
+      },
+      backgroundImage: {
+        "hero-studio":
+          "radial-gradient(ellipse 90% 80% at 50% 22%, #d5dee8 0%, #e8edf2 42%, #f4f6f9 100%)",
+      },
+      fontFamily: {
+        sans: ["Lora", "Georgia", "Times New Roman", "serif"],
+      },
       keyframes: {
         "pop-in": {
           "0%": { transform: "scale(0.6) translate(20%, 20%)", opacity: "0" },
