@@ -92,6 +92,22 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "Website Template",
+    tagline: "Modern marketing site for digital agencies",
+    description:
+      "Responsive website template for tech and entertainment agencies — hero storytelling, services, startup support, client testimonials, and partner sections designed for conversion-focused business presence.",
+    type: "Web App",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+    highlights: [
+      "Full marketing layout: hero, about, services, and testimonials",
+      "Audience segments for startups, SMEs, corporations, and government",
+      "Startup support and partnership call-to-action sections",
+      "Deployed live on Vercel as a reusable agency template",
+    ],
+    liveUrl: "https://website-template-chi-one.vercel.app/",
+    accent: "sky",
+  },
+  {
     title: "WikiMasters",
     tagline: "Knowledge-sharing platform with rich Markdown editing",
     description:

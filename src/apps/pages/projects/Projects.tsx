@@ -13,6 +13,19 @@ interface Project {
 export default function Projects() {
   const projects: Project[] = [
     {
+      title: "Website Template",
+      description:
+        "Responsive website template for tech and entertainment agencies — hero storytelling, services, startup support, client testimonials, and partner sections designed for conversion-focused business presence.",
+      technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+      liveUrl: "https://website-template-chi-one.vercel.app/",
+      highlights: [
+        "Full marketing layout: hero, about, services, and testimonials",
+        "Audience segments for startups, SMEs, corporations, and government",
+        "Startup support and partnership call-to-action sections",
+        "Deployed live on Vercel as a reusable agency template",
+      ],
+    },
+    {
       title: "WikiMasters",
       description:
         "Full-stack knowledge-sharing platform to create, share, and discover articles with a rich Markdown editor, file uploads, user auth, and real-time tracking.",
