@@ -92,6 +92,31 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "MCP Issue Tracker",
+    tagline: "Full-stack issue tracker with remote MCP for AI agents",
+    description:
+      "Full-stack issue tracker plus a remote MCP server so Cursor and Claude can create, update, and triage issues against a live production API — human UI and agent tools on the same backend.",
+    type: "Full-stack",
+    technologies: [
+      "React",
+      "Fastify",
+      "Better Auth",
+      "Turso",
+      "MCP",
+      "Cloudflare Workers",
+      "Vercel",
+    ],
+    highlights: [
+      "MCP tools so AI agents can create, update, and triage issues",
+      "Live production API with authentication",
+      "Remote MCP server on Cloudflare Workers",
+      "Shared backend for human UI and agent tooling",
+    ],
+    githubUrl: "https://github.com/Ganes769/mcp-monorepo",
+    liveUrl: "https://mcp-monorepo.vercel.app",
+    accent: "violet",
+  },
+  {
     title: "Website Template",
     tagline: "Modern marketing site for digital agencies",
     description:

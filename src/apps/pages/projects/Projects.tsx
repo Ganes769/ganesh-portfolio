@@ -13,6 +13,28 @@ interface Project {
 export default function Projects() {
   const projects: Project[] = [
     {
+      title: "MCP Issue Tracker",
+      description:
+        "Full-stack issue tracker plus a remote MCP server so Cursor and Claude can create, update, and triage issues against a live production API — human UI and agent tools on the same backend.",
+      technologies: [
+        "React",
+        "Fastify",
+        "Better Auth",
+        "Turso",
+        "MCP",
+        "Cloudflare Workers",
+        "Vercel",
+      ],
+      githubUrl: "https://github.com/Ganes769/mcp-monorepo",
+      liveUrl: "https://mcp-monorepo.vercel.app",
+      highlights: [
+        "MCP tools so AI agents can create, update, and triage issues",
+        "Live production API with authentication",
+        "Remote MCP server on Cloudflare Workers",
+        "Shared backend for human UI and agent tooling",
+      ],
+    },
+    {
       title: "Website Template",
       description:
         "Responsive website template for tech and entertainment agencies — hero storytelling, services, startup support, client testimonials, and partner sections designed for conversion-focused business presence.",
