@@ -26,7 +26,7 @@ const SECTION_IDS = {
 } as const;
 
 const PROFESSIONAL_SUMMARY =
-  "Having recently graduated with an MSc in Computer Science with experience in React, TypeScript, and frontend design, I am seeking internship roles in Software Engineering. I have the right to work in the UK.";
+  "MSc Computer Science graduate building with React, TypeScript, and AI tooling — RAG systems, MCP servers, and LLM-powered workflows. Seeking junior Software Engineering / AI roles in the UK (right to work).";
 
 const workExperience = [
   {
