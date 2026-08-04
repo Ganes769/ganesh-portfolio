@@ -6,6 +6,7 @@ import { SocialLink } from "@components/social-links";
 import ScrollFadeInUp from "@components/scroll-fade-in-up";
 import HeroBackground from "@components/hero-background";
 import {
+  aiSkills,
   dataBase,
   otherTools,
   skills,
@@ -348,11 +349,18 @@ export default function SinglePage() {
               Technical skills
             </h2>
             <p className="text-black mb-8 max-w-2xl">
-              Frontend-focused with React and TypeScript, plus experience across
-              the stack. Relevant for UK graduate and junior roles.
+              React and TypeScript on the frontend, plus AI/MCP experience —
+              RAG pipelines, LLM workflows, and agent tooling — across the
+              stack. Relevant for UK junior and AI engineering roles.
             </p>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.05}>
+            <h3 className="font-bold text-black mb-3">AI & MCP</h3>
+            <div className="px-0 mb-8">
+              <GridContainer GridData={aiSkills} />
+            </div>
+          </ScrollFadeInUp>
+          <ScrollFadeInUp delay={0.08}>
             <h3 className="font-bold text-black mb-3">Core technologies</h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={skills} />
