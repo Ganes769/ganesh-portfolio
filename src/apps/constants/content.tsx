@@ -28,11 +28,12 @@ import { ImHtmlFive2 } from "react-icons/im";
 import { RiJavascriptLine } from "react-icons/ri";
 import { BsFiletypeSql } from "react-icons/bs";
 import { FiGitlab } from "react-icons/fi";
-import { BiLogoGraphql } from "react-icons/bi";
-import { FaPython } from "react-icons/fa";
+import { BiLogoGraphql, BiSearchAlt } from "react-icons/bi";
+import { FaPython, FaRobot } from "react-icons/fa";
 
 import { IoLogoGithub, IoLogoLinkedin } from "react-icons/io5";
-import { MdEmail, MdPhone } from "react-icons/md";
+import { MdEmail, MdPhone, MdApi } from "react-icons/md";
+import { TbBrain } from "react-icons/tb";
 export const dataBase = [
   {
     name: "MySql",
@@ -87,6 +88,29 @@ export const skills = [
   {
     name: "Tailwind CSS",
     icon: <TbBrandTailwind size={22} color="#000000" />,
+  },
+];
+
+export const aiSkills = [
+  {
+    name: "MCP",
+    icon: <MdApi size={22} color="#000000" />,
+  },
+  {
+    name: "RAG",
+    icon: <BiSearchAlt size={22} color="#000000" />,
+  },
+  {
+    name: "LLMs / Ollama",
+    icon: <TbBrain size={22} color="#000000" />,
+  },
+  {
+    name: "AI Agents",
+    icon: <FaRobot size={20} color="#000000" />,
+  },
+  {
+    name: "FastAPI",
+    icon: <SiFastapi size={20} color="#000000" />,
   },
 ];
 
