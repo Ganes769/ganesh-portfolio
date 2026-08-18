@@ -105,14 +105,14 @@ export default function SmoothCursor() {
     <>
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full border border-slate-700/35 bg-slate-700/[0.04] transition-[width,height,opacity,border-color,background-color] duration-300 ease-out will-change-transform ${
-          hovering ? "h-11 w-11 border-slate-800/50 bg-slate-700/[0.08]" : "h-9 w-9"
+        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full border-2 border-spidey-red/70 bg-spidey-red/10 transition-[width,height,opacity,border-color,background-color] duration-300 ease-out will-change-transform ${
+          hovering ? "h-11 w-11 border-spidey-gold bg-spidey-gold/15" : "h-9 w-9"
         } ${visible ? "opacity-100" : "opacity-0"}`}
         aria-hidden
       />
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full bg-slate-800 transition-[width,height,opacity] duration-200 ease-out will-change-transform ${
+        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full bg-spidey-red transition-[width,height,opacity] duration-200 ease-out will-change-transform ${
           hovering ? "h-1.5 w-1.5 opacity-0" : "h-1.5 w-1.5 opacity-90"
         } ${visible ? "" : "opacity-0"}`}
         aria-hidden

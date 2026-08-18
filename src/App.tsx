@@ -7,7 +7,7 @@ import "./App.css";
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-portfolio-page font-sans">
+    <div className="flex flex-col min-h-screen bg-spidey-navy font-sans">
       <SmoothCursor />
       <Navigation />
       <SinglePage />

@@ -1,13 +1,13 @@
-const PARTICLES = [
-  { top: "15%", left: "8%",  size: "h-2 w-2",   delay: "0s",   duration: "18s" },
-  { top: "28%", left: "82%", size: "h-1.5 w-1.5", delay: "2.5s", duration: "22s" },
-  { top: "58%", left: "14%", size: "h-1.5 w-1.5", delay: "1.2s", duration: "20s" },
-  { top: "70%", left: "72%", size: "h-2 w-2",   delay: "3.8s", duration: "25s" },
-  { top: "42%", left: "90%", size: "h-1 w-1",   delay: "0.6s", duration: "19s" },
-  { top: "80%", left: "38%", size: "h-1 w-1",   delay: "2s",   duration: "21s" },
-  { top: "10%", left: "55%", size: "h-1.5 w-1.5", delay: "4s",   duration: "23s" },
-  { top: "50%", left: "30%", size: "h-1 w-1",   delay: "1.8s", duration: "17s" },
-];
+import {
+  CornerCobweb,
+  DewWebOverlay,
+  HangingSilk,
+  OrbWeb,
+  ShotWebs,
+} from "./realistic-webs";
+
+const LONDON_NIGHT =
+  "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=2400&q=80";
 
 export default function HeroBackground() {
   return (
@@ -15,32 +15,32 @@ export default function HeroBackground() {
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
       aria-hidden
     >
-      {/* Base animated gradient */}
-      <div className="absolute inset-0 bg-hero-studio animate-hero-gradient-shift motion-reduce:animate-none" />
+      <img
+        src={LONDON_NIGHT}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-[center_35%] scale-105 animate-hero-gradient-shift motion-reduce:animate-none"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-spidey-navy/35 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-spidey-ink via-transparent to-black/25" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_75%_55%,rgba(225,29,46,0.22),transparent_62%)]" />
 
-      {/* Soft colour orbs */}
-      <div className="absolute -top-32 left-[6%]  h-80 w-80 rounded-full bg-[#b8c5d6]/50 blur-[80px] animate-hero-drift-1 motion-reduce:animate-none" />
-      <div className="absolute top-1/3  -right-24  h-96 w-96 rounded-full bg-[#c2cedd]/45 blur-[90px] animate-hero-drift-2 motion-reduce:animate-none" />
-      <div className="absolute -bottom-32 left-[30%] h-80 w-80 rounded-full bg-[#a6b8ca]/40 blur-[80px] animate-hero-drift-3 motion-reduce:animate-none" />
-      <div className="absolute top-[6%]  left-[42%] h-64 w-64 rounded-full bg-[#d4dce6]/55 blur-[70px] animate-hero-drift-4 motion-reduce:animate-none" />
+      <DewWebOverlay className="absolute -left-[22%] -top-[28%] w-[78%] max-w-none rotate-[-14deg]" />
+      <DewWebOverlay className="absolute -right-[24%] -top-[10%] w-[70%] max-w-none rotate-[16deg] scale-x-[-1]" />
+      <DewWebOverlay className="absolute left-[18%] bottom-[-18%] w-[55%] max-w-none rotate-[8deg] opacity-40" />
+      <DewWebOverlay className="absolute right-[8%] bottom-[-8%] w-[48%] max-w-none -rotate-12 scale-y-[-1] opacity-35" />
 
-      {/* Central radial light (behind image) */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_22%,rgba(255,255,255,0.7)_0%,transparent_65%)] animate-hero-shimmer motion-reduce:animate-none" />
+      <OrbWeb className="absolute -top-28 -left-24 w-[560px] h-[560px] animate-web-pulse motion-reduce:animate-none" />
+      <OrbWeb className="absolute top-[12%] right-[-8%] w-[420px] h-[420px] rotate-12 opacity-80" />
+      <OrbWeb className="absolute -bottom-44 -right-28 w-[680px] h-[680px] rotate-6 opacity-70" />
+      <OrbWeb className="absolute bottom-[-10%] left-[20%] w-[380px] h-[380px] -rotate-12 opacity-45" />
 
-      {/* Diagonal light sweep */}
-      <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.18)_0%,transparent_50%,rgba(255,255,255,0.10)_100%)] animate-hero-sweep motion-reduce:animate-none" />
+      <CornerCobweb className="absolute top-0 left-0 w-52 sm:w-80 opacity-90" />
+      <CornerCobweb className="absolute top-0 right-0 w-44 sm:w-72 opacity-85 scale-x-[-1]" />
+      <CornerCobweb className="absolute bottom-0 left-0 w-40 sm:w-64 opacity-70 scale-y-[-1]" />
+      <CornerCobweb className="absolute bottom-0 right-0 w-48 sm:w-72 opacity-75 scale-[-1]" />
 
-      {/* Subtle dot-grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.12)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.22] animate-hero-grid-drift motion-reduce:animate-none" />
-
-      {/* Floating particles */}
-      {PARTICLES.map((p, i) => (
-        <span
-          key={i}
-          className={`absolute rounded-full bg-black/25 ${p.size} animate-hero-particle motion-reduce:animate-none`}
-          style={{ top: p.top, left: p.left, animationDelay: p.delay, animationDuration: p.duration }}
-        />
-      ))}
+      <ShotWebs />
+      <HangingSilk />
     </div>
   );
 }

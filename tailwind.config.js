@@ -1,25 +1,37 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx,ts,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
         portfolio: {
-          page: "#f4f6f9",
-          section: "#eef2f6",
-          muted: "#64748b",
-          border: "#d8e0e8",
+          page: "#070b16",
+          section: "#0c1224",
+          muted: "#c4b8a8",
+          border: "#3a1520",
+        },
+        spidey: {
+          red: "#e11d2e",
+          "red-dark": "#9b0d1a",
+          blue: "#1e4db7",
+          navy: "#0a1020",
+          ink: "#05070f",
+          cream: "#f6ead7",
+          gold: "#f5d76e",
+          web: "#0a0a0a",
         },
       },
       backgroundImage: {
         "hero-studio":
-          "radial-gradient(ellipse 90% 80% at 50% 22%, #d5dee8 0%, #e8edf2 42%, #f4f6f9 100%)",
+          "radial-gradient(ellipse 90% 80% at 50% 22%, #1a2450 0%, #0c1224 42%, #070b16 100%)",
+        "spidey-city":
+          "linear-gradient(180deg, rgba(7,11,22,0.2) 0%, rgba(7,11,22,0.75) 55%, #070b16 100%), url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1920&q=80')",
+        "spidey-halftone":
+          "radial-gradient(circle, rgba(225,29,46,0.22) 1.2px, transparent 1.4px)",
       },
       fontFamily: {
-        sans: ["Lora", "Georgia", "Times New Roman", "serif"],
+        sans: ["Rubik", "system-ui", "sans-serif"],
+        display: ["Bangers", "cursive"],
       },
       keyframes: {
         "pop-in": {
@@ -28,7 +40,7 @@ export default {
           "80%": { transform: "scale(0.98) translate(0, 0)" },
           "100%": { transform: "scale(1) translate(0, 0)", opacity: "1" },
         },
-        "float": {
+        float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-4px)" },
         },
@@ -78,10 +90,40 @@ export default {
           "50%": { transform: "translate(-8px, -28px)", opacity: "0.35" },
           "75%": { transform: "translate(-14px, -10px)", opacity: "0.5" },
         },
+        "spider-bob": {
+          "0%, 100%": { transform: "translateY(0) rotate(-1deg)" },
+          "50%": { transform: "translateY(-14px) rotate(1.5deg)" },
+        },
+        "web-swing": {
+          "0%": { transform: "rotate(-18deg)" },
+          "50%": { transform: "rotate(16deg)" },
+          "100%": { transform: "rotate(-18deg)" },
+        },
+        "web-pulse": {
+          "0%, 100%": { opacity: "0.25", transform: "scale(1)" },
+          "50%": { opacity: "0.55", transform: "scale(1.04)" },
+        },
+        "city-twinkle": {
+          "0%, 100%": { opacity: "0.35" },
+          "50%": { opacity: "1" },
+        },
+        thwip: {
+          "0%": { transform: "scaleX(0)", opacity: "0" },
+          "40%": { transform: "scaleX(1)", opacity: "1" },
+          "100%": { transform: "scaleX(1)", opacity: "0.35" },
+        },
+        "comic-shake": {
+          "0%, 100%": { transform: "rotate(-6deg)" },
+          "50%": { transform: "rotate(6deg)" },
+        },
+        crawl: {
+          "0%": { offsetDistance: "0%" },
+          "100%": { offsetDistance: "100%" },
+        },
       },
       animation: {
         "pop-in": "pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
-        "float": "float 3s ease-in-out infinite",
+        float: "float 3s ease-in-out infinite",
         "shutter-blink": "shutter-blink 2s ease-in-out infinite",
         "text-reveal": "text-reveal 0.4s ease-out forwards",
         "text-reveal-delay": "text-reveal 0.4s ease-out 0.2s forwards",
@@ -94,9 +136,14 @@ export default {
         "hero-sweep": "hero-sweep 10s ease-in-out infinite",
         "hero-grid-drift": "hero-grid-drift 28s linear infinite",
         "hero-particle": "hero-particle 18s ease-in-out infinite",
+        "spider-bob": "spider-bob 4.5s ease-in-out infinite",
+        "web-swing": "web-swing 3.8s ease-in-out infinite",
+        "web-pulse": "web-pulse 6s ease-in-out infinite",
+        "city-twinkle": "city-twinkle 2.4s ease-in-out infinite",
+        thwip: "thwip 1.2s ease-out forwards",
+        "comic-shake": "comic-shake 1.8s ease-in-out infinite",
       },
     },
   },
   plugins: [],
-}
-
+};

@@ -209,15 +209,15 @@ export const otherTools = [
 
 export const socialLinks = [
   {
-    icon: <MdEmail size={22} color="#000000" />,
+    icon: <MdEmail size={22} color="currentColor" />,
     url: "mailto:ganeshsnawali@gmail.com",
   },
   {
-    icon: <IoLogoGithub size={22} color="#000000" />,
+    icon: <IoLogoGithub size={22} color="currentColor" />,
     url: "https://github.com/Ganes769",
   },
   {
-    icon: <IoLogoLinkedin size={22} color="#000000" />,
+    icon: <IoLogoLinkedin size={22} color="currentColor" />,
     url: "https://www.linkedin.com/in/ganesh-gnawali-5638181a0/",
   },
 ];
@@ -227,24 +227,24 @@ export const contactDetails = [
     label: "Email",
     value: "ganeshsnawali@gmail.com",
     href: "mailto:ganeshsnawali@gmail.com",
-    icon: <MdEmail size={24} color="#000000" />,
+    icon: <MdEmail size={24} color="currentColor" />,
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/ganesh-gnawali-5638181a0",
     href: "https://www.linkedin.com/in/ganesh-gnawali-5638181a0/",
-    icon: <IoLogoLinkedin size={24} color="#000000" />,
+    icon: <IoLogoLinkedin size={24} color="currentColor" />,
   },
   {
     label: "Phone",
     value: "+44 7350142084",
     href: "tel:+447350142084",
-    icon: <MdPhone size={24} color="#000000" />,
+    icon: <MdPhone size={24} color="currentColor" />,
   },
   {
     label: "Github",
     value: "Github/ganesh769",
     href: "https://github.com/Ganes769",
-    icon: <FaGithub size={24} color="#000000" />,
+    icon: <FaGithub size={24} color="currentColor" />,
   },
 ];

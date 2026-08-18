@@ -1,10 +1,13 @@
-import Profile from "@assets/profile.jpg";
 import Container from "@components/container";
 import GridContainer from "@components/grid-container";
 import TimeLine from "@components/timeline";
 import { SocialLink } from "@components/social-links";
 import ScrollFadeInUp from "@components/scroll-fade-in-up";
 import HeroBackground from "@components/hero-background";
+import SpiderManHero from "@components/spider-man-hero";
+import ComicHeading from "@components/comic-heading";
+import WebCorners from "@components/web-corners";
+import { DewWebOverlay } from "@components/realistic-webs";
 import {
   aiSkills,
   dataBase,
@@ -15,6 +18,7 @@ import {
   contactDetails,
 } from "@constants/content";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { trackCVDownload } from "../../../utils/analytics";
 
 const SECTION_IDS = {
   intro: "intro",
@@ -274,6 +278,7 @@ const projects: Project[] = [
 
 export default function SinglePage() {
   const handleDownloadCV = () => {
+    trackCVDownload("hero_button");
     const link = document.createElement("a");
     link.href = "/ganesh-gnawali.pdf";
     link.download = "Ganesh-Gnawali-CV.pdf";
@@ -281,57 +286,54 @@ export default function SinglePage() {
   };
 
   return (
-    <main className="flex flex-col">
+    <main className="flex flex-col bg-spidey-navy">
       {/* Intro */}
       <section
         id={SECTION_IDS.intro}
-        className="relative overflow-hidden min-h-[calc(100dvh-3.5rem)] flex items-center justify-center px-4 pt-2 pb-8 sm:pt-4 sm:pb-10 border-b border-portfolio-border"
+        className="relative overflow-hidden min-h-[calc(100dvh-3.5rem)] flex items-end lg:items-center px-4 pt-6 pb-10 sm:pt-8 sm:pb-12"
       >
         <HeroBackground />
-        <Container className="relative z-10 !m-0 !p-3 sm:!p-5 md:!mx-auto max-w-4xl !pt-1 sm:!pt-2">
-          <div className="flex flex-col items-center text-center">
+        <Container className="relative z-10 !m-0 !p-0 sm:!p-4 md:!mx-auto max-w-6xl w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-8 items-end lg:items-center">
             <ScrollFadeInUp duration={0.7} offsetY={20}>
-              <div className="w-full flex justify-center mb-2">
-                <img
-                  src={Profile}
-                  alt="Ganesh Gnawali"
-                  className="w-60 h-60 sm:w-64 sm:h-64 md:w-72 md:h-72 object-cover object-center rounded-full border-4 border-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
-                />
-              </div>
-            </ScrollFadeInUp>
-            <ScrollFadeInUp delay={0.1} duration={0.6} offsetY={16}>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-black">
-                Ganesh Gnawali
-                <br />
-                <span className="text-black font-normal text-xl sm:text-2xl md:text-3xl mt-1 block">
+              <div className="text-center lg:text-left pb-4 lg:pb-16">
+                <p className="font-display text-spidey-red text-xl sm:text-2xl tracking-widest drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                  Friendly neighborhood
+                </p>
+                <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[0.95] text-spidey-cream drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)]">
+                  Ganesh Gnawali
+                </h1>
+                <span className="font-display text-spidey-gold text-2xl sm:text-4xl mt-2 block drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
                   Software Engineer
                 </span>
-              </h1>
-            </ScrollFadeInUp>
-            <ScrollFadeInUp delay={0.15} duration={0.6} offsetY={16}>
-              <p className="mt-2 text-black text-sm sm:text-base leading-snug max-w-xl">
-                {PROFESSIONAL_SUMMARY}
-              </p>
-            </ScrollFadeInUp>
-            <ScrollFadeInUp delay={0.3} duration={0.5}>
-              <div className="mt-2 mb-2">
-                <SocialLink SocialData={socialLinks} />
+                <p className="mt-5 text-spidey-cream/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                  {PROFESSIONAL_SUMMARY}
+                </p>
+                <div className="mt-5 mb-5">
+                    <SocialLink
+                      SocialData={socialLinks}
+                      className="lg:justify-start"
+                    />
+                </div>
+                <div className="flex flex-wrap justify-center lg:justify-start items-center gap-3 sm:gap-4">
+                  <a
+                    href={`#${SECTION_IDS.contact}`}
+                    className="shrink-0 px-6 py-3 rounded-md border border-spidey-gold/80 bg-spidey-red font-display tracking-wide text-white text-lg hover:bg-spidey-red-dark focus:outline-none focus:ring-2 focus:ring-spidey-gold shadow-[0_12px_30px_rgba(225,29,46,0.45)]"
+                  >
+                    Send a signal
+                  </a>
+                  <button
+                    onClick={handleDownloadCV}
+                    className="shrink-0 px-6 py-3 rounded-md border border-white/40 text-spidey-cream bg-black/35 backdrop-blur-sm font-display tracking-wide text-lg hover:bg-spidey-blue/50 focus:outline-none focus:ring-2 focus:ring-spidey-gold"
+                  >
+                    Download CV
+                  </button>
+                </div>
               </div>
             </ScrollFadeInUp>
-            <div className="flex flex-nowrap justify-center items-center gap-3 sm:gap-4">
-              <a
-                href={`#${SECTION_IDS.contact}`}
-                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-black text-black bg-white/80 font-medium hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
-              >
-                Get in touch
-              </a>
-              <button
-                onClick={handleDownloadCV}
-                className="shrink-0 px-5 py-2.5 rounded-lg border-2 border-black text-black bg-transparent font-medium hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-portfolio-page transition-colors"
-              >
-                Download CV
-              </button>
-            </div>
+            <ScrollFadeInUp delay={0.12} duration={0.8} offsetY={24}>
+              <SpiderManHero />
+            </ScrollFadeInUp>
           </div>
         </Container>
       </section>
@@ -341,51 +343,57 @@ export default function SinglePage() {
       {/* Skills */}
       <section
         id={SECTION_IDS.skills}
-        className="py-12 sm:py-16 bg-portfolio-page border-b border-portfolio-border"
+        className="relative py-12 sm:py-16 bg-spidey-navy border-t-2 border-spidey-red overflow-hidden"
       >
+        <WebCorners />
+        <DewWebOverlay className="absolute right-[-10%] top-[-8%] w-[520px] rotate-12" />
+        <DewWebOverlay className="absolute -left-20 bottom-[-12%] w-[400px] -rotate-12 opacity-40" />
         <Container>
           <ScrollFadeInUp>
-            <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
-              Technical skills
-            </h2>
-            <p className="text-black mb-8 max-w-2xl">
-              React and TypeScript on the frontend, plus AI/MCP experience —
-              RAG pipelines, LLM workflows, and agent tooling — across the
-              stack. Relevant for UK junior and AI engineering roles.
-            </p>
+            <ComicHeading
+              kicker="Spider-Sense"
+              title="Technical skills"
+              subtitle="React and TypeScript on the frontend, plus AI/MCP experience — RAG pipelines, LLM workflows, and agent tooling — across the stack. Relevant for UK junior and AI engineering roles."
+            />
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.05}>
-            <h3 className="font-bold text-black mb-3">AI & MCP</h3>
+            <h3 className="font-display text-xl text-spidey-gold mb-3">AI &amp; MCP</h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={aiSkills} />
             </div>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.08}>
-            <h3 className="font-bold text-black mb-3">Core technologies</h3>
+            <h3 className="font-display text-xl text-spidey-gold mb-3">
+              Core technologies
+            </h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={skills} />
             </div>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.1}>
-            <h3 className="font-bold text-black mb-3">Version control</h3>
+            <h3 className="font-display text-xl text-spidey-gold mb-3">
+              Version control
+            </h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={versionControl} />
             </div>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.1}>
-            <h3 className="font-bold text-black mb-3">Database</h3>
+            <h3 className="font-display text-xl text-spidey-gold mb-3">Database</h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={dataBase} />
             </div>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.15}>
-            <h3 className="font-bold text-black mb-3">Tools & cloud</h3>
+            <h3 className="font-display text-xl text-spidey-gold mb-3">
+              Tools &amp; cloud
+            </h3>
             <div className="px-0 mb-8">
               <GridContainer GridData={otherTools} />
             </div>
           </ScrollFadeInUp>
           <ScrollFadeInUp delay={0.2}>
-            <h3 className="font-bold text-black mt-8 mb-4">
+            <h3 className="font-display text-2xl text-spidey-cream mt-8 mb-4">
               Professional skills
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -409,10 +417,12 @@ export default function SinglePage() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="bg-white p-4 rounded-lg border border-portfolio-border shadow-sm"
+                  className="bg-spidey-ink/70 p-4 rounded-md border-2 border-spidey-red/50 comic-panel hover:border-spidey-gold transition-colors"
                 >
-                  <h4 className="font-bold text-black mb-1">{item.title}</h4>
-                  <p className="text-sm text-black">{item.desc}</p>
+                  <h4 className="font-display text-lg text-spidey-gold mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-spidey-cream/80">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -421,16 +431,25 @@ export default function SinglePage() {
       </section>
 
       {/* Experience & Education */}
-      <section className="py-12 sm:py-16 bg-portfolio-section border-b border-portfolio-border">
+      <section
+        id={SECTION_IDS.experience}
+        className="relative py-12 sm:py-16 bg-[#0a0f1e] border-t-2 border-spidey-blue overflow-hidden"
+      >
+        <WebCorners />
+        <img
+          src="https://images.unsplash.com/photo-1505925456693-124134d66749?auto=format&fit=crop&w=1400&q=70"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14] mix-blend-lighten"
+        />
+        <DewWebOverlay className="absolute -left-24 bottom-0 w-[460px] -rotate-6" />
+        <DewWebOverlay className="absolute right-[-8%] top-8 w-[380px] rotate-12 opacity-40" />
         <Container>
           <ScrollFadeInUp>
-            <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
-              Experience
-            </h2>
-            <p className="text-black mb-8">
-              Professional experience building scalable web and mobile
-              applications.
-            </p>
+            <ComicHeading
+              kicker="Patrol log"
+              title="Experience"
+              subtitle="Professional experience building scalable web and mobile applications."
+            />
           </ScrollFadeInUp>
           <div className="space-y-0">
             {workExperience.map((it, index) => (
@@ -442,13 +461,11 @@ export default function SinglePage() {
 
           <ScrollFadeInUp delay={0.12}>
             <div id={SECTION_IDS.education} className="mt-12">
-              <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
-                Education
-              </h2>
-              <p className="text-black mb-8">
-                Academic background in computer science and software
-                development.
-              </p>
+              <ComicHeading
+                kicker="Training academy"
+                title="Education"
+                subtitle="Academic background in computer science and software development."
+              />
             </div>
           </ScrollFadeInUp>
           <div className="space-y-0">
@@ -464,31 +481,31 @@ export default function SinglePage() {
       {/* Projects */}
       <section
         id={SECTION_IDS.projects}
-        className="py-14 sm:py-20 bg-portfolio-section border-b border-portfolio-border overflow-hidden"
+        className="relative py-14 sm:py-20 bg-spidey-navy border-t-2 border-spidey-red overflow-hidden"
       >
+        <WebCorners />
+        <DewWebOverlay className="absolute -right-16 top-10 w-[420px] rotate-6" />
+        <DewWebOverlay className="absolute -left-10 bottom-[-10%] w-[360px] -rotate-8 opacity-40" />
         <Container className="max-w-5xl">
           <ScrollFadeInUp>
-            <div className="mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
-                Projects
-              </h2>
-              <p className="text-black max-w-xl text-sm sm:text-base leading-relaxed">
-                Hands-on work across web, mobile, and full-stack.
-              </p>
-            </div>
+            <ComicHeading
+              kicker="Comic panels"
+              title="Projects"
+              subtitle="Hands-on work across web, mobile, and full-stack."
+            />
           </ScrollFadeInUp>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {projects.map((project, index) => (
               <ScrollFadeInUp key={index} delay={index * 0.06}>
-                <article className="group h-full flex flex-col bg-white rounded-xl border border-portfolio-border shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 overflow-hidden">
-                  <div className="flex flex-col h-full p-5 sm:p-6 border-l-4 border-l-black">
+                <article className="group h-full flex flex-col bg-spidey-ink/80 rounded-md border-2 border-spidey-red/70 comic-panel hover:border-spidey-gold hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                  <div className="flex flex-col h-full p-5 sm:p-6 border-l-4 border-l-spidey-red group-hover:border-l-spidey-gold">
                     <div className="flex items-start justify-between gap-3 mb-3">
-                      <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-black border border-gray-200 rounded px-2 py-1">
+                      <span className="text-[10px] sm:text-xs font-display tracking-wider text-spidey-gold border border-spidey-gold/40 rounded px-2 py-1">
                         {project.type}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
                         {project.metric && (
-                          <span className="text-xs font-bold text-black bg-gray-100 px-2 py-1 rounded">
+                          <span className="text-xs font-bold text-spidey-navy bg-spidey-gold px-2 py-1 rounded">
                             {project.metric}
                           </span>
                         )}
@@ -497,7 +514,7 @@ export default function SinglePage() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg text-black hover:text-black hover:bg-gray-100 transition-colors"
+                            className="p-2 rounded-lg text-spidey-cream hover:text-spidey-gold hover:bg-spidey-red/40 transition-colors"
                             aria-label="GitHub"
                           >
                             <FaGithub size={16} />
@@ -508,7 +525,7 @@ export default function SinglePage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg text-black hover:text-black hover:bg-gray-100 transition-colors"
+                            className="p-2 rounded-lg text-spidey-cream hover:text-spidey-gold hover:bg-spidey-red/40 transition-colors"
                             aria-label="Live site"
                           >
                             <FaExternalLinkAlt size={14} />
@@ -516,13 +533,13 @@ export default function SinglePage() {
                         )}
                       </div>
                     </div>
-                    <h3 className="font-bold text-black text-lg sm:text-xl leading-snug mb-1 group-hover:text-black transition-colors">
+                    <h3 className="font-display text-2xl text-spidey-cream leading-snug mb-1 group-hover:text-spidey-gold transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-black text-xs sm:text-sm font-medium mb-3">
+                    <p className="text-spidey-red text-xs sm:text-sm font-medium mb-3">
                       {project.tagline}
                     </p>
-                    <p className="text-black text-sm leading-relaxed mb-4 flex-grow">
+                    <p className="text-spidey-cream/80 text-sm leading-relaxed mb-4 flex-grow">
                       {project.description}
                     </p>
                     {project.highlights.length > 0 && (
@@ -530,12 +547,9 @@ export default function SinglePage() {
                         {project.highlights.slice(0, 2).map((h, i) => (
                           <li
                             key={i}
-                            className="flex gap-2 text-xs sm:text-sm text-black"
+                            className="flex gap-2 text-xs sm:text-sm text-spidey-cream/80"
                           >
-                            <span
-                              className="text-black shrink-0 mt-0.5"
-                              aria-hidden
-                            >
+                            <span className="text-spidey-gold shrink-0 mt-0.5" aria-hidden>
                               ✓
                             </span>
                             <span>{h}</span>
@@ -543,11 +557,11 @@ export default function SinglePage() {
                         ))}
                       </ul>
                     )}
-                    <div className="flex flex-wrap gap-2 pt-3 border-t border-gray-100">
+                    <div className="flex flex-wrap gap-2 pt-3 border-t border-spidey-red/30">
                       {project.technologies.map((tech, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 text-black border border-gray-200"
+                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-spidey-blue/30 text-spidey-cream border border-spidey-blue/50"
                         >
                           {tech}
                         </span>
@@ -564,17 +578,17 @@ export default function SinglePage() {
       {/* Contact */}
       <section
         id={SECTION_IDS.contact}
-        className="py-12 sm:py-16 bg-portfolio-page border-b border-portfolio-border"
+        className="relative py-12 sm:py-16 bg-[#0a0f1e] border-t-2 border-spidey-gold overflow-hidden"
       >
+        <WebCorners />
+        <DewWebOverlay className="absolute right-[-12%] top-[-10%] w-[440px] rotate-6" />
         <Container>
           <ScrollFadeInUp>
-            <h2 className="text-2xl sm:text-3xl font-bold text-black mb-2">
-              Get in touch
-            </h2>
-            <p className="text-black mb-8 max-w-xl">
-              I'm open to early-career and graduate software engineering roles
-              in the UK. Reach out via email or LinkedIn.
-            </p>
+            <ComicHeading
+              kicker="Daily Bugle hotline"
+              title="Get in touch"
+              subtitle="I'm open to early-career and graduate software engineering roles in the UK. Reach out via email or LinkedIn."
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {contactDetails.map((item, index) => (
                 <a
@@ -587,16 +601,16 @@ export default function SinglePage() {
                       : "_blank"
                   }
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-4 sm:p-5 bg-white rounded-xl border border-portfolio-border shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 group"
+                  className="flex items-start gap-4 p-4 sm:p-5 bg-spidey-ink/80 rounded-md border-2 border-spidey-red/50 comic-panel hover:border-spidey-gold transition-all duration-300 group"
                 >
-                  <span className="shrink-0 p-2 rounded-lg bg-gray-100 text-black group-hover:bg-gray-200 transition-colors">
+                  <span className="shrink-0 p-2 rounded-lg bg-spidey-red text-white group-hover:bg-spidey-gold group-hover:text-spidey-navy transition-colors">
                     {item.icon}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-black mb-0.5">
+                    <p className="text-xs font-display tracking-wider text-spidey-gold mb-0.5">
                       {item.label}
                     </p>
-                    <p className="text-sm font-medium text-black break-all">
+                    <p className="text-sm font-medium text-spidey-cream break-all">
                       {item.value}
                     </p>
                   </div>
@@ -606,8 +620,8 @@ export default function SinglePage() {
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <SocialLink SocialData={socialLinks} />
             </div>
-            <div className="mt-8 pt-8 border-t border-portfolio-border">
-              <p className="text-black text-sm">
+            <div className="mt-8 pt-8 border-t border-spidey-red/40">
+              <p className="text-spidey-cream/80 text-sm">
                 UK-based · Right to work in the UK · Available for remote and
                 hybrid roles
               </p>
