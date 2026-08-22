@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Profile from "@assets/profile.jpg";
 import {
   VscAccount,
@@ -8,6 +8,8 @@ import {
   VscChevronRight,
   VscClose,
   VscCode,
+  VscCopy,
+  VscDebugAlt,
   VscError,
   VscExtensions,
   VscFiles,
@@ -20,7 +22,7 @@ import {
   VscSettingsGear,
   VscSourceControl,
   VscSplitHorizontal,
-  VscSymbolClass,
+  VscTerminal,
   VscWarning,
 } from "react-icons/vsc";
 import { FaExternalLinkAlt, FaGithub, FaLinkedin } from "react-icons/fa";
@@ -38,12 +40,16 @@ type FileId =
   | "environment"
   | "contact";
 
+type SidebarView = "explorer" | "search" | "scm" | "extensions";
+type BottomTab = "terminal" | "problems" | "output";
+
 type PortfolioFile = {
   id: FileId;
   name: string;
   icon: React.ReactNode;
   language: string;
   breadcrumb: string;
+  keywords: string[];
 };
 
 const files: PortfolioFile[] = [
@@ -53,6 +59,7 @@ const files: PortfolioFile[] = [
     icon: <VscMarkdown />,
     language: "Markdown",
     breadcrumb: "portfolio",
+    keywords: ["home", "intro", "ganesh", "cv"],
   },
   {
     id: "about",
@@ -60,6 +67,7 @@ const files: PortfolioFile[] = [
     icon: <span className="file-type file-type-ts">TS</span>,
     language: "TypeScript",
     breadcrumb: "src",
+    keywords: ["profile", "developer", "bio"],
   },
   {
     id: "skills",
@@ -67,6 +75,7 @@ const files: PortfolioFile[] = [
     icon: <VscJson />,
     language: "JSON",
     breadcrumb: "src/data",
+    keywords: ["stack", "react", "typescript", "tools"],
   },
   {
     id: "experience",
@@ -74,6 +83,7 @@ const files: PortfolioFile[] = [
     icon: <span className="file-type file-type-ts">TS</span>,
     language: "TypeScript",
     breadcrumb: "src/data",
+    keywords: ["work", "jobs", "career"],
   },
   {
     id: "education",
@@ -81,6 +91,7 @@ const files: PortfolioFile[] = [
     icon: <VscMarkdown />,
     language: "Markdown",
     breadcrumb: "docs",
+    keywords: ["degree", "msc", "university"],
   },
   {
     id: "projects",
@@ -88,6 +99,7 @@ const files: PortfolioFile[] = [
     icon: <span className="file-type file-type-react">⚛</span>,
     language: "TypeScript React",
     breadcrumb: "src/components",
+    keywords: ["builds", "portfolio", "apps"],
   },
   {
     id: "environment",
@@ -95,6 +107,7 @@ const files: PortfolioFile[] = [
     icon: <VscKey />,
     language: "Environment Variables",
     breadcrumb: "",
+    keywords: ["config", "availability", "secrets"],
   },
   {
     id: "contact",
@@ -102,6 +115,7 @@ const files: PortfolioFile[] = [
     icon: <span className="file-type file-type-ts">TS</span>,
     language: "TypeScript",
     breadcrumb: "src",
+    keywords: ["email", "linkedin", "hire", "reach"],
   },
 ];
 
@@ -178,37 +192,140 @@ const projects = [
 const skillGroups = [
   {
     key: "frontend",
-    values: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
+    values: [
+      { name: "React", level: 90 },
+      { name: "Next.js", level: 82 },
+      { name: "TypeScript", level: 88 },
+      { name: "JavaScript", level: 92 },
+      { name: "HTML / CSS", level: 90 },
+      { name: "Tailwind", level: 85 },
+    ],
   },
   {
     key: "backend",
-    values: ["Node.js", "FastAPI", "REST APIs", "GraphQL", "Python", "PostgreSQL"],
+    values: [
+      { name: "Node.js", level: 80 },
+      { name: "FastAPI", level: 72 },
+      { name: "REST APIs", level: 86 },
+      { name: "GraphQL", level: 65 },
+      { name: "Python", level: 74 },
+      { name: "PostgreSQL", level: 78 },
+    ],
   },
   {
     key: "ai_and_agents",
-    values: ["MCP", "RAG", "Qdrant", "Ollama", "LLM workflows", "Agent tooling"],
+    values: [
+      { name: "MCP", level: 80 },
+      { name: "RAG", level: 76 },
+      { name: "Qdrant", level: 70 },
+      { name: "Ollama", level: 68 },
+      { name: "LLM workflows", level: 74 },
+      { name: "Agent tooling", level: 72 },
+    ],
   },
   {
     key: "cloud_and_tools",
-    values: ["AWS", "Cloudflare Workers", "Docker", "Git", "Postman", "Jira"],
+    values: [
+      { name: "AWS", level: 62 },
+      { name: "Cloudflare Workers", level: 75 },
+      { name: "Docker", level: 70 },
+      { name: "Git", level: 90 },
+      { name: "Vite", level: 84 },
+      { name: "Jira", level: 78 },
+    ],
   },
 ];
+
+const extensions = [
+  { name: "One Dark Pro", publisher: "zhuangtongfa", installs: "8.2M", active: true },
+  { name: "Prettier", publisher: "esbenp", installs: "37M", active: true },
+  { name: "ESLint", publisher: "dbaeumer", installs: "34M", active: true },
+  { name: "GitLens", publisher: "eamodio", installs: "24M", active: false },
+  { name: "Tailwind CSS IntelliSense", publisher: "bradlc", installs: "12M", active: true },
+];
+
+const gitChanges = [
+  { path: "src/components/projects.tsx", status: "M" as const, fileId: "projects" as FileId },
+  { path: ".env", status: "A" as const, fileId: "environment" as FileId },
+  {
+    path: "src/apps/pages/landing/vscode-portfolio.css",
+    status: "M" as const,
+    fileId: "readme" as FileId,
+  },
+];
+
+const problemItems = [
+  {
+    severity: "info" as const,
+    file: "contact.ts",
+    message: "Opportunity detected: junior / graduate software engineer roles",
+  },
+  {
+    severity: "warning" as const,
+    file: "readme.md",
+    message: "CV download is available — recruiters often miss the button",
+  },
+];
+
+const isMac =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export default function VscodePortfolio() {
   const initialFile = useMemo(() => {
     const id = window.location.hash.slice(1) as FileId;
     return files.some((file) => file.id === id) ? id : "readme";
   }, []);
+
   const [activeFile, setActiveFile] = useState<FileId>(initialFile);
-  const [explorerOpen, setExplorerOpen] = useState(true);
+  const [openTabs, setOpenTabs] = useState<FileId[]>(() =>
+    Array.from(new Set<FileId>(["readme", "projects", initialFile])),
+  );
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarView, setSidebarView] = useState<SidebarView>("explorer");
   const [portfolioOpen, setPortfolioOpen] = useState(true);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [bottomOpen, setBottomOpen] = useState(false);
+  const [bottomTab, setBottomTab] = useState<BottomTab>("terminal");
+  const [toast, setToast] = useState<string | null>(null);
+  const [cursorLine, setCursorLine] = useState(1);
+  const editorRef = useRef<HTMLDivElement>(null);
+  const toastTimer = useRef<number | null>(null);
+  const activeFileRef = useRef(activeFile);
+  const commandOpenRef = useRef(commandOpen);
+  const bottomOpenRef = useRef(bottomOpen);
+
+  activeFileRef.current = activeFile;
+  commandOpenRef.current = commandOpen;
+  bottomOpenRef.current = bottomOpen;
 
   const active = files.find((file) => file.id === activeFile) ?? files[0];
 
+  const showToast = (message: string) => {
+    setToast(message);
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2400);
+  };
+
   const openFile = (id: FileId) => {
     setActiveFile(id);
+    setOpenTabs((tabs) => (tabs.includes(id) ? tabs : [...tabs, id]));
     window.history.replaceState(null, "", `#${id}`);
-    if (window.innerWidth < 760) setExplorerOpen(false);
+    if (window.innerWidth < 760) setSidebarOpen(false);
+    setCommandOpen(false);
+    setCursorLine(1 + (files.findIndex((file) => file.id === id) % 12));
+    editorRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeTab = (id: FileId) => {
+    setOpenTabs((tabs) => {
+      const next = tabs.filter((tab) => tab !== id);
+      if (id === activeFile) {
+        const fallback = next[next.length - 1] ?? "readme";
+        setActiveFile(fallback);
+        window.history.replaceState(null, "", `#${fallback}`);
+      }
+      return next.length ? next : ["readme"];
+    });
   };
 
   const handleDownloadCV = () => {
@@ -217,76 +334,245 @@ export default function VscodePortfolio() {
     link.href = "/ganesh-gnawali.pdf";
     link.download = "Ganesh-Gnawali-CV.pdf";
     link.click();
+    showToast("CV download started");
   };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("ganeshsnawali@gmail.com");
+      showToast("Email copied to clipboard");
+    } catch {
+      showToast("Could not copy email");
+    }
+  };
+
+  const setActivity = (view: SidebarView) => {
+    if (sidebarView === view && sidebarOpen) {
+      setSidebarOpen(false);
+      return;
+    }
+    setSidebarView(view);
+    setSidebarOpen(true);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const meta = event.metaKey || event.ctrlKey;
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.isContentEditable;
+
+      if (meta && (event.key.toLowerCase() === "p" || event.key.toLowerCase() === "k")) {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+        return;
+      }
+
+      if (meta && event.key.toLowerCase() === "j") {
+        event.preventDefault();
+        setBottomOpen((open) => !open);
+        setBottomTab("terminal");
+        return;
+      }
+
+      if (meta && event.key.toLowerCase() === "b") {
+        event.preventDefault();
+        setSidebarOpen((open) => !open);
+        return;
+      }
+
+      if (event.key === "Escape") {
+        if (commandOpenRef.current) setCommandOpen(false);
+        else if (bottomOpenRef.current) setBottomOpen(false);
+        return;
+      }
+
+      if (typing || commandOpenRef.current) return;
+
+      const index = files.findIndex((file) => file.id === activeFileRef.current);
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        event.preventDefault();
+        openFile(files[(index + 1) % files.length].id);
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openFile(files[(index - 1 + files.length) % files.length].id);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+    // openFile closes over stable setters; intentional mount-only listener
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
 
   return (
     <div className="vscode-window">
-      <TitleBar fileName={active.name} />
+      <TitleBar
+        fileName={active.name}
+        onOpenCommand={() => setCommandOpen(true)}
+        onToggleTerminal={() => {
+          setBottomOpen((open) => !open);
+          setBottomTab("terminal");
+        }}
+      />
 
-      <div className="workbench">
+      <div className={`workbench ${sidebarOpen ? "" : "workbench-sidebar-collapsed"}`}>
         <ActivityBar
-          explorerOpen={explorerOpen}
-          onToggleExplorer={() => setExplorerOpen((open) => !open)}
+          sidebarOpen={sidebarOpen}
+          sidebarView={sidebarView}
+          onSelect={setActivity}
         />
 
-        <Explorer
-          activeFile={activeFile}
-          isOpen={explorerOpen}
-          portfolioOpen={portfolioOpen}
-          onTogglePortfolio={() => setPortfolioOpen((open) => !open)}
-          onOpenFile={openFile}
-          onClose={() => setExplorerOpen(false)}
-        />
+        {sidebarOpen && (
+          <SidebarPanel
+            view={sidebarView}
+            activeFile={activeFile}
+            portfolioOpen={portfolioOpen}
+            onTogglePortfolio={() => setPortfolioOpen((open) => !open)}
+            onOpenFile={openFile}
+            onClose={() => setSidebarOpen(false)}
+            onOpenContact={() => openFile("contact")}
+            onDownloadCV={handleDownloadCV}
+          />
+        )}
 
-        <main className="editor" aria-live="polite">
-          <EditorTabs activeFile={activeFile} onOpenFile={openFile} />
-          <QuickNavigation activeFile={activeFile} onOpenFile={openFile} />
-          <div className="breadcrumbs">
-            <span>portfolio</span>
-            {active.breadcrumb && (
-              <>
-                <VscChevronRight />
-                <span>{active.breadcrumb}</span>
-              </>
-            )}
-            <VscChevronRight />
-            <span className="breadcrumbs-current">{active.name}</span>
-            <VscSplitHorizontal className="breadcrumbs-action" />
-          </div>
-
-          <div className="editor-scroll">
-            <LineNumbers />
-            <div className="editor-content">
-              {activeFile === "readme" && (
-                <ReadmeFile onDownloadCV={handleDownloadCV} onOpenFile={openFile} />
+        <div className={`editor-stack ${bottomOpen ? "editor-stack-split" : ""}`}>
+          <main className="editor" aria-live="polite">
+            <EditorTabs
+              openTabs={openTabs}
+              activeFile={activeFile}
+              onOpenFile={openFile}
+              onCloseTab={closeTab}
+            />
+            <QuickNavigation activeFile={activeFile} onOpenFile={openFile} />
+            <div className="breadcrumbs">
+              <span>portfolio</span>
+              {active.breadcrumb && (
+                <>
+                  <VscChevronRight />
+                  <span>{active.breadcrumb}</span>
+                </>
               )}
-              {activeFile === "about" && <AboutFile />}
-              {activeFile === "skills" && <SkillsFile />}
-              {activeFile === "experience" && <ExperienceFile />}
-              {activeFile === "education" && <EducationFile />}
-              {activeFile === "projects" && <ProjectsFile />}
-              {activeFile === "environment" && <EnvironmentFile />}
-              {activeFile === "contact" && <ContactFile />}
+              <VscChevronRight />
+              <span className="breadcrumbs-current">{active.name}</span>
+              <button
+                className="breadcrumbs-action"
+                onClick={() => {
+                  setBottomOpen(true);
+                  setBottomTab("terminal");
+                }}
+                aria-label="Toggle terminal"
+                title="Toggle terminal"
+              >
+                <VscTerminal />
+              </button>
+              <VscSplitHorizontal className="breadcrumbs-split" />
             </div>
-            <MiniMap activeFile={activeFile} />
-          </div>
-        </main>
 
-        {explorerOpen && (
+            <div className="editor-scroll" ref={editorRef}>
+              <LineNumbers highlight={cursorLine} />
+              <div className="editor-content">
+                {activeFile === "readme" && (
+                  <ReadmeFile
+                    onDownloadCV={handleDownloadCV}
+                    onOpenFile={openFile}
+                    onOpenCommand={() => setCommandOpen(true)}
+                    onToggleTerminal={() => {
+                      setBottomOpen(true);
+                      setBottomTab("terminal");
+                    }}
+                  />
+                )}
+                {activeFile === "about" && <AboutFile />}
+                {activeFile === "skills" && <SkillsFile />}
+                {activeFile === "experience" && <ExperienceFile />}
+                {activeFile === "education" && <EducationFile />}
+                {activeFile === "projects" && <ProjectsFile />}
+                {activeFile === "environment" && <EnvironmentFile />}
+                {activeFile === "contact" && (
+                  <ContactFile onCopyEmail={copyEmail} />
+                )}
+              </div>
+              <MiniMap activeFile={activeFile} />
+            </div>
+          </main>
+
+          {bottomOpen && (
+            <BottomPanel
+              tab={bottomTab}
+              onTabChange={setBottomTab}
+              onClose={() => setBottomOpen(false)}
+              onOpenFile={openFile}
+              onDownloadCV={handleDownloadCV}
+              onCopyEmail={copyEmail}
+            />
+          )}
+        </div>
+
+        {sidebarOpen && (
           <button
             className="mobile-scrim"
-            aria-label="Close Explorer"
-            onClick={() => setExplorerOpen(false)}
+            aria-label="Close sidebar"
+            onClick={() => setSidebarOpen(false)}
           />
         )}
       </div>
 
-      <StatusBar language={active.language} />
+      <StatusBar
+        language={active.language}
+        line={cursorLine}
+        bottomOpen={bottomOpen}
+        onToggleProblems={() => {
+          setBottomOpen(true);
+          setBottomTab("problems");
+        }}
+        onToggleTerminal={() => {
+          setBottomOpen((open) => !open);
+          setBottomTab("terminal");
+        }}
+      />
+
+      {commandOpen && (
+        <CommandPalette
+          onClose={() => setCommandOpen(false)}
+          onOpenFile={openFile}
+          onDownloadCV={handleDownloadCV}
+          onCopyEmail={copyEmail}
+          onToggleTerminal={() => {
+            setBottomOpen(true);
+            setBottomTab("terminal");
+            setCommandOpen(false);
+          }}
+        />
+      )}
+
+      {toast && (
+        <div className="vscode-toast" role="status">
+          <VscCheck /> {toast}
+        </div>
+      )}
     </div>
   );
 }
 
-function TitleBar({ fileName }: { fileName: string }) {
+function TitleBar({
+  fileName,
+  onOpenCommand,
+  onToggleTerminal,
+}: {
+  fileName: string;
+  onOpenCommand: () => void;
+  onToggleTerminal: () => void;
+}) {
   return (
     <header className="title-bar">
       <div className="window-controls" aria-hidden>
@@ -302,13 +588,16 @@ function TitleBar({ fileName }: { fileName: string }) {
         <span>View</span>
         <span>Go</span>
         <span>Run</span>
-        <span>Terminal</span>
+        <button type="button" onClick={onToggleTerminal}>
+          Terminal
+        </button>
         <span>Help</span>
       </div>
-      <div className="command-center">
+      <button className="command-center" onClick={onOpenCommand} type="button">
         <VscSearch />
         <span>ganesh-portfolio — {fileName}</span>
-      </div>
+        <kbd>{isMac ? "⌘P" : "Ctrl+P"}</kbd>
+      </button>
       <div className="layout-controls" aria-hidden>
         <span>◫</span>
         <span>▣</span>
@@ -319,39 +608,40 @@ function TitleBar({ fileName }: { fileName: string }) {
 }
 
 function ActivityBar({
-  explorerOpen,
-  onToggleExplorer,
+  sidebarOpen,
+  sidebarView,
+  onSelect,
 }: {
-  explorerOpen: boolean;
-  onToggleExplorer: () => void;
+  sidebarOpen: boolean;
+  sidebarView: SidebarView;
+  onSelect: (view: SidebarView) => void;
 }) {
+  const items: { id: SidebarView; label: string; icon: React.ReactNode; badge?: string }[] = [
+    { id: "explorer", label: "Explorer", icon: <VscFiles /> },
+    { id: "search", label: "Search", icon: <VscSearch /> },
+    { id: "scm", label: "Source Control", icon: <VscSourceControl />, badge: "3" },
+    { id: "extensions", label: "Extensions", icon: <VscExtensions /> },
+  ];
+
   return (
     <aside className="activity-bar" aria-label="Activity bar">
       <div>
-        <button
-          className={`activity-item ${explorerOpen ? "activity-item-active" : ""}`}
-          onClick={onToggleExplorer}
-          aria-label="Explorer"
-          title="Explorer"
-        >
-          <VscFiles />
-        </button>
-        <button className="activity-item" aria-label="Search" title="Search">
-          <VscSearch />
-        </button>
-        <button
-          className="activity-item activity-with-badge"
-          aria-label="Source Control"
-          title="Source Control"
-        >
-          <VscSourceControl />
-          <span className="activity-badge">3</span>
-        </button>
+        {items.map((item) => (
+          <button
+            key={item.id}
+            className={`activity-item ${
+              sidebarOpen && sidebarView === item.id ? "activity-item-active" : ""
+            } ${item.badge ? "activity-with-badge" : ""}`}
+            onClick={() => onSelect(item.id)}
+            aria-label={item.label}
+            title={item.label}
+          >
+            {item.icon}
+            {item.badge && <span className="activity-badge">{item.badge}</span>}
+          </button>
+        ))}
         <button className="activity-item" aria-label="Run and Debug" title="Run and Debug">
-          <VscSymbolClass />
-        </button>
-        <button className="activity-item" aria-label="Extensions" title="Extensions">
-          <VscExtensions />
+          <VscDebugAlt />
         </button>
       </div>
       <div className="activity-bottom">
@@ -373,30 +663,70 @@ function ActivityBar({
   );
 }
 
-function Explorer({
+function SidebarPanel({
+  view,
   activeFile,
-  isOpen,
   portfolioOpen,
   onTogglePortfolio,
   onOpenFile,
   onClose,
+  onOpenContact,
+  onDownloadCV,
 }: {
+  view: SidebarView;
   activeFile: FileId;
-  isOpen: boolean;
   portfolioOpen: boolean;
   onTogglePortfolio: () => void;
   onOpenFile: (id: FileId) => void;
   onClose: () => void;
+  onOpenContact: () => void;
+  onDownloadCV: () => void;
 }) {
   return (
-    <aside className={`explorer ${isOpen ? "explorer-open" : ""}`}>
+    <aside className="explorer explorer-open">
       <div className="explorer-title">
-        <span>EXPLORER</span>
-        <button aria-label="More Explorer actions">•••</button>
-        <button className="explorer-mobile-close" onClick={onClose} aria-label="Close Explorer">
+        <span>
+          {view === "explorer" && "EXPLORER"}
+          {view === "search" && "SEARCH"}
+          {view === "scm" && "SOURCE CONTROL"}
+          {view === "extensions" && "EXTENSIONS"}
+        </span>
+        <button aria-label="More sidebar actions">•••</button>
+        <button className="explorer-mobile-close" onClick={onClose} aria-label="Close sidebar">
           <VscClose />
         </button>
       </div>
+
+      {view === "explorer" && (
+        <ExplorerTree
+          activeFile={activeFile}
+          portfolioOpen={portfolioOpen}
+          onTogglePortfolio={onTogglePortfolio}
+          onOpenFile={onOpenFile}
+        />
+      )}
+      {view === "search" && <SearchPanel onOpenFile={onOpenFile} />}
+      {view === "scm" && <SourceControlPanel onOpenFile={onOpenFile} />}
+      {view === "extensions" && (
+        <ExtensionsPanel onOpenContact={onOpenContact} onDownloadCV={onDownloadCV} />
+      )}
+    </aside>
+  );
+}
+
+function ExplorerTree({
+  activeFile,
+  portfolioOpen,
+  onTogglePortfolio,
+  onOpenFile,
+}: {
+  activeFile: FileId;
+  portfolioOpen: boolean;
+  onTogglePortfolio: () => void;
+  onOpenFile: (id: FileId) => void;
+}) {
+  return (
+    <>
       <button className="folder-heading" onClick={onTogglePortfolio}>
         {portfolioOpen ? <VscChevronDown /> : <VscChevronRight />}
         <span>GANESH-PORTFOLIO</span>
@@ -422,17 +752,19 @@ function Explorer({
             <VscChevronDown />
             <span className="folder-icon">src</span>
           </div>
-          {files.filter((file) => file.id !== "environment").map((file) => (
-            <button
-              key={file.id}
-              className={`file-row ${activeFile === file.id ? "file-row-active" : ""}`}
-              onClick={() => onOpenFile(file.id)}
-            >
-              <span className="file-icon">{file.icon}</span>
-              <span>{file.name}</span>
-              {file.id === "projects" && <span className="file-modified">M</span>}
-            </button>
-          ))}
+          {files
+            .filter((file) => file.id !== "environment")
+            .map((file) => (
+              <button
+                key={file.id}
+                className={`file-row ${activeFile === file.id ? "file-row-active" : ""}`}
+                onClick={() => onOpenFile(file.id)}
+              >
+                <span className="file-icon">{file.icon}</span>
+                <span>{file.name}</span>
+                {file.id === "projects" && <span className="file-modified">M</span>}
+              </button>
+            ))}
           <div className="tree-folder tree-folder-closed">
             <VscChevronRight />
             <span>public</span>
@@ -459,25 +791,131 @@ function Explorer({
         <VscChevronRight />
         <span>TIMELINE</span>
       </div>
-    </aside>
+    </>
+  );
+}
+
+function SearchPanel({ onOpenFile }: { onOpenFile: (id: FileId) => void }) {
+  const [query, setQuery] = useState("");
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return files;
+    return files.filter(
+      (file) =>
+        file.name.toLowerCase().includes(q) ||
+        file.keywords.some((keyword) => keyword.includes(q)) ||
+        file.language.toLowerCase().includes(q),
+    );
+  }, [query]);
+
+  return (
+    <div className="side-panel">
+      <label className="side-search">
+        <VscSearch />
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search files, skills, contact…"
+          autoFocus
+        />
+      </label>
+      <p className="side-meta">{results.length} results in workspace</p>
+      <div className="side-list">
+        {results.map((file) => (
+          <button key={file.id} className="side-result" onClick={() => onOpenFile(file.id)}>
+            <span className="file-icon">{file.icon}</span>
+            <span>
+              <strong>{file.name}</strong>
+              <small>{file.breadcrumb || "root"} · {file.keywords.slice(0, 2).join(", ")}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SourceControlPanel({ onOpenFile }: { onOpenFile: (id: FileId) => void }) {
+  return (
+    <div className="side-panel">
+      <div className="scm-commit">
+        <input defaultValue="feat: polish vscode portfolio experience" />
+        <button type="button">Commit</button>
+      </div>
+      <p className="side-meta">Changes · {gitChanges.length}</p>
+      <div className="side-list">
+        {gitChanges.map((change) => (
+            <button
+              key={change.path}
+              className="side-result scm-change"
+              onClick={() => onOpenFile(change.fileId)}
+            >
+              <span className={`scm-status scm-status-${change.status}`}>{change.status}</span>
+              <span>
+                <strong>{change.path.split("/").pop()}</strong>
+                <small>{change.path}</small>
+              </span>
+            </button>
+          ))}
+      </div>
+    </div>
+  );
+}
+
+function ExtensionsPanel({
+  onOpenContact,
+  onDownloadCV,
+}: {
+  onOpenContact: () => void;
+  onDownloadCV: () => void;
+}) {
+  return (
+    <div className="side-panel">
+      <p className="side-meta">Installed · {extensions.length}</p>
+      <div className="side-list">
+        {extensions.map((extension) => (
+          <div className="extension-card" key={extension.name}>
+            <div>
+              <strong>{extension.name}</strong>
+              <small>
+                {extension.publisher} · {extension.installs}
+              </small>
+            </div>
+            <span className={extension.active ? "ext-on" : "ext-off"}>
+              {extension.active ? "Enabled" : "Disabled"}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="extension-actions">
+        <button type="button" onClick={onDownloadCV}>
+          Install CV
+        </button>
+        <button type="button" onClick={onOpenContact}>
+          Hire extension
+        </button>
+      </div>
+    </div>
   );
 }
 
 function EditorTabs({
+  openTabs,
   activeFile,
   onOpenFile,
+  onCloseTab,
 }: {
+  openTabs: FileId[];
   activeFile: FileId;
   onOpenFile: (id: FileId) => void;
+  onCloseTab: (id: FileId) => void;
 }) {
-  const visibleTabs = files.filter(
-    (file) => file.id === "readme" || file.id === "projects" || file.id === activeFile,
-  );
+  const visibleTabs = files.filter((file) => openTabs.includes(file.id));
 
   return (
     <div className="editor-tabs" role="tablist" aria-label="Open files">
       {visibleTabs.map((file) => (
-        <button
+        <div
           key={file.id}
           role="tab"
           aria-selected={activeFile === file.id}
@@ -486,8 +924,17 @@ function EditorTabs({
         >
           <span className="file-icon">{file.icon}</span>
           <span>{file.name}</span>
-          {file.id === "projects" ? <span className="tab-dot">●</span> : <VscClose />}
-        </button>
+          <button
+            className="tab-close"
+            aria-label={`Close ${file.name}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              onCloseTab(file.id);
+            }}
+          >
+            {file.id === "projects" ? <span className="tab-dot">●</span> : <VscClose />}
+          </button>
+        </div>
       ))}
       <div className="editor-tabs-fill" />
     </div>
@@ -508,6 +955,7 @@ function QuickNavigation({
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
     { id: "projects", label: "Projects" },
+    { id: "environment", label: ".env" },
   ];
 
   return (
@@ -535,11 +983,13 @@ function QuickNavigation({
   );
 }
 
-function LineNumbers() {
+function LineNumbers({ highlight }: { highlight: number }) {
   return (
     <div className="line-numbers" aria-hidden>
       {Array.from({ length: 80 }, (_, index) => (
-        <span key={index}>{index + 1}</span>
+        <span key={index} className={index + 1 === highlight ? "line-active" : ""}>
+          {index + 1}
+        </span>
       ))}
     </div>
   );
@@ -562,12 +1012,283 @@ function MiniMap({ activeFile }: { activeFile: FileId }) {
   );
 }
 
+function CommandPalette({
+  onClose,
+  onOpenFile,
+  onDownloadCV,
+  onCopyEmail,
+  onToggleTerminal,
+}: {
+  onClose: () => void;
+  onOpenFile: (id: FileId) => void;
+  onDownloadCV: () => void;
+  onCopyEmail: () => void;
+  onToggleTerminal: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const commands = useMemo(() => {
+    const fileCommands = files.map((file) => ({
+      id: `file-${file.id}`,
+      label: file.name,
+      detail: `Open ${file.breadcrumb ? `${file.breadcrumb}/` : ""}${file.name}`,
+      run: () => onOpenFile(file.id),
+      icon: file.icon,
+    }));
+
+    const actions = [
+      {
+        id: "download-cv",
+        label: "Download CV",
+        detail: "Save Ganesh-Gnawali-CV.pdf",
+        run: onDownloadCV,
+        icon: <VscCheck />,
+      },
+      {
+        id: "copy-email",
+        label: "Copy email address",
+        detail: "ganeshsnawali@gmail.com",
+        run: onCopyEmail,
+        icon: <VscCopy />,
+      },
+      {
+        id: "terminal",
+        label: "Toggle Terminal",
+        detail: isMac ? "⌘J" : "Ctrl+J",
+        run: onToggleTerminal,
+        icon: <VscTerminal />,
+      },
+    ];
+
+    const all = [...fileCommands, ...actions];
+    const q = query.trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q),
+    );
+  }, [onCopyEmail, onDownloadCV, onOpenFile, onToggleTerminal, query]);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    setSelected(0);
+  }, [query]);
+
+  const runSelected = () => {
+    const command = commands[selected];
+    if (!command) return;
+    command.run();
+    onClose();
+  };
+
+  return (
+    <div className="command-overlay" onClick={onClose}>
+      <div
+        className="command-palette"
+        role="dialog"
+        aria-label="Command palette"
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setSelected((value) => Math.min(value + 1, commands.length - 1));
+          }
+          if (event.key === "ArrowUp") {
+            event.preventDefault();
+            setSelected((value) => Math.max(value - 1, 0));
+          }
+          if (event.key === "Enter") {
+            event.preventDefault();
+            runSelected();
+          }
+        }}
+      >
+        <div className="command-input">
+          <VscSearch />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Type a command or search files…"
+            aria-label="Command search"
+          />
+          <kbd>esc</kbd>
+        </div>
+        <div className="command-results">
+          {commands.length === 0 && <p className="command-empty">No matching commands</p>}
+          {commands.map((command, index) => (
+            <button
+              key={command.id}
+              className={index === selected ? "command-item-active" : ""}
+              onMouseEnter={() => setSelected(index)}
+              onClick={() => {
+                command.run();
+                onClose();
+              }}
+            >
+              <span className="file-icon">{command.icon}</span>
+              <span>
+                <strong>{command.label}</strong>
+                <small>{command.detail}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BottomPanel({
+  tab,
+  onTabChange,
+  onClose,
+  onOpenFile,
+  onDownloadCV,
+  onCopyEmail,
+}: {
+  tab: BottomTab;
+  onTabChange: (tab: BottomTab) => void;
+  onClose: () => void;
+  onOpenFile: (id: FileId) => void;
+  onDownloadCV: () => void;
+  onCopyEmail: () => void;
+}) {
+  const [history, setHistory] = useState<string[]>([
+    "Welcome to ganesh-portfolio terminal.",
+    "Try: help | about | skills | projects | contact | cv | clear",
+  ]);
+  const [input, setInput] = useState("");
+
+  const runCommand = (raw: string) => {
+    const command = raw.trim().toLowerCase();
+    const next = [...history, `❯ ${raw}`];
+
+    if (!command || command === "help") {
+      next.push("Commands: about, skills, projects, contact, cv, clear, whoami");
+    } else if (command === "clear") {
+      setHistory([]);
+      setInput("");
+      return;
+    } else if (command === "whoami") {
+      next.push("Ganesh Gnawali — Software Engineer · London, UK");
+    } else if (command === "about") {
+      onOpenFile("about");
+      next.push("Opened about.ts");
+    } else if (command === "skills") {
+      onOpenFile("skills");
+      next.push("Opened skills.json");
+    } else if (command === "projects") {
+      onOpenFile("projects");
+      next.push("Opened projects.tsx");
+    } else if (command === "contact") {
+      onOpenFile("contact");
+      next.push("Opened contact.ts");
+    } else if (command === "cv") {
+      onDownloadCV();
+      next.push("Downloading CV…");
+    } else if (command === "email") {
+      onCopyEmail();
+      next.push("Email copied");
+    } else {
+      next.push(`command not found: ${command}`);
+    }
+
+    setHistory(next);
+    setInput("");
+  };
+
+  return (
+    <section className="bottom-panel" aria-label="Panel">
+      <div className="bottom-tabs">
+        {(["problems", "output", "terminal"] as BottomTab[]).map((item) => (
+          <button
+            key={item}
+            className={tab === item ? "bottom-tab-active" : ""}
+            onClick={() => onTabChange(item)}
+          >
+            {item.toUpperCase()}
+            {item === "problems" && <span className="bottom-count">2</span>}
+          </button>
+        ))}
+        <button className="bottom-close" onClick={onClose} aria-label="Close panel">
+          <VscClose />
+        </button>
+      </div>
+
+      {tab === "terminal" && (
+        <div className="terminal-body">
+          <div className="terminal-log">
+            {history.map((line, index) => (
+              <p key={`${line}-${index}`}>{line}</p>
+            ))}
+          </div>
+          <form
+            className="terminal-input"
+            onSubmit={(event) => {
+              event.preventDefault();
+              runCommand(input);
+            }}
+          >
+            <span>❯</span>
+            <input
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="Type a command…"
+              aria-label="Terminal input"
+              autoFocus
+            />
+          </form>
+        </div>
+      )}
+
+      {tab === "problems" && (
+        <div className="problems-body">
+          {problemItems.map((problem) => (
+            <button
+              key={problem.message}
+              className="problem-row"
+              onClick={() =>
+                onOpenFile(problem.file.startsWith("contact") ? "contact" : "readme")
+              }
+            >
+              {problem.severity === "warning" ? <VscWarning /> : <VscBell />}
+              <span>
+                <strong>{problem.message}</strong>
+                <small>{problem.file}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === "output" && (
+        <div className="output-body">
+          <p>[portfolio] Vite ready in 312ms</p>
+          <p>[portfolio] Watching for file changes…</p>
+          <p>[analytics] page_view tracked</p>
+          <p>[prettier] formatted 8 files</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function ReadmeFile({
   onDownloadCV,
   onOpenFile,
+  onOpenCommand,
+  onToggleTerminal,
 }: {
   onDownloadCV: () => void;
   onOpenFile: (id: FileId) => void;
+  onOpenCommand: () => void;
+  onToggleTerminal: () => void;
 }) {
   return (
     <article className="document readme-document">
@@ -602,10 +1323,17 @@ function ReadmeFile({
               Download CV
             </button>
           </div>
-          <div className="quick-open">
-            <span>⌘</span>
-            <span>P</span>
-            <p>Use Explorer to open a portfolio file</p>
+          <div className="shortcut-row">
+            <button type="button" onClick={onOpenCommand}>
+              <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
+              <kbd>P</kbd>
+              <span>Command palette</span>
+            </button>
+            <button type="button" onClick={onToggleTerminal}>
+              <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
+              <kbd>J</kbd>
+              <span>Terminal</span>
+            </button>
           </div>
         </div>
         <div className="profile-pane">
@@ -676,6 +1404,8 @@ function AboutFile() {
 }
 
 function SkillsFile() {
+  const [mode, setMode] = useState<"json" | "bars">("bars");
+
   return (
     <article className="document">
       <FileHeading
@@ -683,24 +1413,64 @@ function SkillsFile() {
         title="Tools I ship with."
         description="A practical toolkit covering product interfaces, backend services, cloud infrastructure, and AI workflows."
       />
-      <div className="json-card">
-        <div className="json-brace">{"{"}</div>
-        {skillGroups.map((group, index) => (
-          <div className="skill-group" key={group.key}>
-            <div className="skill-key">
-              <span className="syntax-string">"{group.key}"</span>
-              <span className="syntax-operator">:</span> [
-            </div>
-            <div className="skill-values">
-              {group.values.map((skill) => (
-                <span key={skill}>"{skill}"</span>
-              ))}
-            </div>
-            <div className="skill-close">]{index < skillGroups.length - 1 ? "," : ""}</div>
-          </div>
-        ))}
-        <div className="json-brace">{"}"}</div>
+      <div className="skills-toolbar">
+        <button
+          type="button"
+          className={mode === "bars" ? "skills-mode-active" : ""}
+          onClick={() => setMode("bars")}
+        >
+          Proficiency
+        </button>
+        <button
+          type="button"
+          className={mode === "json" ? "skills-mode-active" : ""}
+          onClick={() => setMode("json")}
+        >
+          JSON view
+        </button>
       </div>
+
+      {mode === "bars" ? (
+        <div className="skills-bars">
+          {skillGroups.map((group) => (
+            <section key={group.key} className="skill-bar-group">
+              <h2>
+                <span className="syntax-string">"{group.key}"</span>
+              </h2>
+              {group.values.map((skill) => (
+                <div className="skill-bar-row" key={skill.name}>
+                  <div className="skill-bar-label">
+                    <span>{skill.name}</span>
+                    <span>{skill.level}%</span>
+                  </div>
+                  <div className="skill-bar-track">
+                    <span style={{ width: `${skill.level}%` }} />
+                  </div>
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div className="json-card">
+          <div className="json-brace">{"{"}</div>
+          {skillGroups.map((group, index) => (
+            <div className="skill-group" key={group.key}>
+              <div className="skill-key">
+                <span className="syntax-string">"{group.key}"</span>
+                <span className="syntax-operator">:</span> [
+              </div>
+              <div className="skill-values">
+                {group.values.map((skill) => (
+                  <span key={skill.name}>"{skill.name}"</span>
+                ))}
+              </div>
+              <div className="skill-close">]{index < skillGroups.length - 1 ? "," : ""}</div>
+            </div>
+          ))}
+          <div className="json-brace">{"}"}</div>
+        </div>
+      )}
     </article>
   );
 }
@@ -886,19 +1656,25 @@ function EnvironmentFile() {
             <span className="env-key">API_SECRET</span>
             <span className="env-equals">=</span>
             <span className="env-secret-value">••••••••••••••••</span>
-            <span className="env-secret-badge"><VscLock /> hidden</span>
+            <span className="env-secret-badge">
+              <VscLock /> hidden
+            </span>
           </p>
         </div>
         <div className="env-terminal-footer">
-          <span><span className="env-prompt">❯</span> source .env</span>
-          <span className="env-loaded"><VscCheck /> Environment loaded successfully</span>
+          <span>
+            <span className="env-prompt">❯</span> source .env
+          </span>
+          <span className="env-loaded">
+            <VscCheck /> Environment loaded successfully
+          </span>
         </div>
       </div>
     </article>
   );
 }
 
-function ContactFile() {
+function ContactFile({ onCopyEmail }: { onCopyEmail: () => void }) {
   return (
     <article className="document">
       <FileHeading
@@ -918,9 +1694,14 @@ function ContactFile() {
             <span className="syntax-string">"Hello Ganesh!"</span>);
           </p>
           <p>{"}"}</p>
-          <a className="run-contact" href="mailto:ganeshsnawali@gmail.com">
-            <span>▶</span> Run startConversation()
-          </a>
+          <div className="contact-actions">
+            <a className="run-contact" href="mailto:ganeshsnawali@gmail.com">
+              <span>▶</span> Run startConversation()
+            </a>
+            <button type="button" className="copy-email" onClick={onCopyEmail}>
+              <VscCopy /> Copy email
+            </button>
+          </div>
         </div>
         <div className="contact-links">
           <a href="mailto:ganeshsnawali@gmail.com">
@@ -1021,7 +1802,19 @@ function EducationCard({
   );
 }
 
-function StatusBar({ language }: { language: string }) {
+function StatusBar({
+  language,
+  line,
+  bottomOpen,
+  onToggleProblems,
+  onToggleTerminal,
+}: {
+  language: string;
+  line: number;
+  bottomOpen: boolean;
+  onToggleProblems: () => void;
+  onToggleTerminal: () => void;
+}) {
   return (
     <footer className="status-bar">
       <div className="status-left">
@@ -1031,21 +1824,31 @@ function StatusBar({ language }: { language: string }) {
         <span>
           <VscSourceControl /> main*
         </span>
-        <span>
+        <button type="button" onClick={onToggleProblems}>
           <VscError /> 0
-        </span>
-        <span>
-          <VscWarning /> 0
-        </span>
+        </button>
+        <button type="button" onClick={onToggleProblems}>
+          <VscWarning /> 2
+        </button>
       </div>
       <div className="status-right">
-        <span>Ln 1, Col 1</span>
+        <span>
+          Ln {line}, Col 1
+        </span>
         <span>Spaces: 2</span>
         <span>UTF-8</span>
         <span>{language}</span>
         <span>
           <VscCheck /> Prettier
         </span>
+        <button
+          type="button"
+          className={bottomOpen ? "status-active" : ""}
+          onClick={onToggleTerminal}
+          aria-label="Toggle terminal"
+        >
+          <VscTerminal />
+        </button>
         <VscBell />
       </div>
     </footer>
