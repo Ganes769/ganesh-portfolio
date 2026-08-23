@@ -3,6 +3,7 @@ import Profile from "@assets/profile.jpg";
 import {
   VscAccount,
   VscBell,
+  VscBellDot,
   VscCheck,
   VscChevronDown,
   VscChevronRight,
@@ -28,6 +29,16 @@ import {
 import { FaExternalLinkAlt, FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { trackCVDownload } from "../../../utils/analytics";
+import {
+  BootSplash,
+  EditorSpotlight,
+  LiveClock,
+  NotificationCenter,
+  PresencePill,
+  TiltCard,
+  TypewriterRole,
+  useVisitedAchievements,
+} from "./vscode-effects";
 import "./vscode-portfolio.css";
 
 type FileId =
@@ -288,15 +299,22 @@ export default function VscodePortfolio() {
   const [bottomTab, setBottomTab] = useState<BottomTab>("terminal");
   const [toast, setToast] = useState<string | null>(null);
   const [cursorLine, setCursorLine] = useState(1);
+  const [booting, setBooting] = useState(
+    () => !sessionStorage.getItem("portfolio-booted"),
+  );
+  const [noticesOpen, setNoticesOpen] = useState(false);
+  const [unreadNotices, setUnreadNotices] = useState(2);
   const editorRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<number | null>(null);
   const activeFileRef = useRef(activeFile);
   const commandOpenRef = useRef(commandOpen);
   const bottomOpenRef = useRef(bottomOpen);
+  const noticesOpenRef = useRef(noticesOpen);
 
   activeFileRef.current = activeFile;
   commandOpenRef.current = commandOpen;
   bottomOpenRef.current = bottomOpen;
+  noticesOpenRef.current = noticesOpen;
 
   const active = files.find((file) => file.id === activeFile) ?? files[0];
 
@@ -305,6 +323,13 @@ export default function VscodePortfolio() {
     if (toastTimer.current) window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(null), 2400);
   };
+
+  const finishBoot = () => {
+    sessionStorage.setItem("portfolio-booted", "1");
+    setBooting(false);
+  };
+
+  useVisitedAchievements(activeFile, showToast);
 
   const openFile = (id: FileId) => {
     setActiveFile(id);
@@ -385,6 +410,7 @@ export default function VscodePortfolio() {
 
       if (event.key === "Escape") {
         if (commandOpenRef.current) setCommandOpen(false);
+        else if (noticesOpenRef.current) setNoticesOpen(false);
         else if (bottomOpenRef.current) setBottomOpen(false);
         return;
       }
@@ -416,6 +442,8 @@ export default function VscodePortfolio() {
 
   return (
     <div className="vscode-window">
+      {booting && <BootSplash onDone={finishBoot} />}
+      <PresencePill />
       <TitleBar
         fileName={active.name}
         onOpenCommand={() => setCommandOpen(true)}
@@ -478,7 +506,8 @@ export default function VscodePortfolio() {
               <VscSplitHorizontal className="breadcrumbs-split" />
             </div>
 
-            <div className="editor-scroll" ref={editorRef}>
+            <div className="editor-scroll" ref={editorRef} key={activeFile}>
+              <EditorSpotlight containerRef={editorRef} />
               <LineNumbers highlight={cursorLine} />
               <div className="editor-content">
                 {activeFile === "readme" && (
@@ -531,6 +560,7 @@ export default function VscodePortfolio() {
         language={active.language}
         line={cursorLine}
         bottomOpen={bottomOpen}
+        unreadNotices={unreadNotices}
         onToggleProblems={() => {
           setBottomOpen(true);
           setBottomTab("problems");
@@ -538,6 +568,21 @@ export default function VscodePortfolio() {
         onToggleTerminal={() => {
           setBottomOpen((open) => !open);
           setBottomTab("terminal");
+        }}
+        onToggleNotices={() => {
+          setNoticesOpen((open) => !open);
+          setUnreadNotices(0);
+        }}
+      />
+
+      <NotificationCenter
+        open={noticesOpen}
+        onClose={() => setNoticesOpen(false)}
+        onAction={(id) => {
+          setNoticesOpen(false);
+          if (id === "1") openFile("contact");
+          else if (id === "2") openFile("projects");
+          else setCommandOpen(true);
         }}
       />
 
@@ -556,7 +601,7 @@ export default function VscodePortfolio() {
       )}
 
       {toast && (
-        <div className="vscode-toast" role="status">
+        <div className={`vscode-toast ${toast.includes("Achievement") ? "vscode-toast-achievement" : ""}`} role="status">
           <VscCheck /> {toast}
         </div>
       )}
@@ -1304,12 +1349,7 @@ function ReadmeFile({
             <br />
             <span>Gnawali.</span>
           </h1>
-          <p className="readme-role">
-            <span className="syntax-keyword">const</span>{" "}
-            <span className="syntax-variable">role</span>{" "}
-            <span className="syntax-operator">=</span>{" "}
-            <span className="syntax-string">"Software Engineer"</span>;
-          </p>
+          <TypewriterRole />
           <p className="readme-summary">
             MSc Computer Science graduate building polished web products, APIs,
             AI tooling, MCP servers, and RAG workflows. Based in the UK with the
@@ -1554,7 +1594,7 @@ function ProjectsFile() {
       />
       <div className="projects-grid">
         {projects.map((project, index) => (
-          <article className="project-card" key={project.title}>
+          <TiltCard className="project-card" key={project.title}>
             <div className="project-card-head">
               <span className="project-index">0{index + 1}</span>
               <span className="project-type">{project.type}</span>
@@ -1588,7 +1628,7 @@ function ProjectsFile() {
                 <span key={technology}>{technology}</span>
               ))}
             </div>
-          </article>
+          </TiltCard>
         ))}
       </div>
     </article>
@@ -1806,14 +1846,18 @@ function StatusBar({
   language,
   line,
   bottomOpen,
+  unreadNotices,
   onToggleProblems,
   onToggleTerminal,
+  onToggleNotices,
 }: {
   language: string;
   line: number;
   bottomOpen: boolean;
+  unreadNotices: number;
   onToggleProblems: () => void;
   onToggleTerminal: () => void;
+  onToggleNotices: () => void;
 }) {
   return (
     <footer className="status-bar">
@@ -1832,6 +1876,7 @@ function StatusBar({
         </button>
       </div>
       <div className="status-right">
+        <LiveClock />
         <span>
           Ln {line}, Col 1
         </span>
@@ -1849,7 +1894,15 @@ function StatusBar({
         >
           <VscTerminal />
         </button>
-        <VscBell />
+        <button
+          type="button"
+          className="status-bell"
+          onClick={onToggleNotices}
+          aria-label="Notifications"
+        >
+          {unreadNotices > 0 ? <VscBellDot /> : <VscBell />}
+          {unreadNotices > 0 && <span className="status-bell-count">{unreadNotices}</span>}
+        </button>
       </div>
     </footer>
   );
