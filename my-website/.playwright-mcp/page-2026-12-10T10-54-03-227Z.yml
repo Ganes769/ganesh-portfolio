@@ -1,0 +1,81 @@
+- generic [active] [ref=f4e1]:
+  - navigation [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - button "Toggle menu" [ref=f4e4]
+      - link "© thomas foundry" [ref=f4e8] [cursor=pointer]:
+        - /url: /
+    - link "Reach out" [ref=f4e9] [cursor=pointer]:
+      - /url: /contact
+  - link "Reach out" [ref=f4e11] [cursor=pointer]:
+    - /url: /contact
+  - generic [ref=f4e12]: © thomas foundry
+  - main [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - generic [ref=f4e16]:
+        - heading "Auralis" [level=1] [ref=f4e17]
+        - paragraph [ref=f4e18]: A brand identity exploring artificial intelligence through translucency and human perception.
+      - img "Auralis" [ref=f4e21]
+      - generic [ref=f4e22]:
+        - generic [ref=f4e23]:
+          - paragraph [ref=f4e24]: Categories
+          - paragraph [ref=f4e25]: Research & Technology
+        - generic [ref=f4e26]:
+          - paragraph [ref=f4e27]: Deliverables
+          - paragraph [ref=f4e28]: Brand Identity
+        - generic [ref=f4e29]:
+          - paragraph [ref=f4e30]: Timeline
+          - paragraph [ref=f4e31]: 2 months · 2024
+      - paragraph [ref=f4e32]: Auralis is an AI research and development brand focused on human-centric intelligence. The identity blends organic forms, light-reactive materials, and generative textures to express advanced cognition that feels intuitive, calm, and emotionally aware rather than purely technical.
+      - generic [ref=f4e33]:
+        - img "Auralis — 2" [ref=f4e36]
+        - img "Auralis — 3" [ref=f4e39]
+        - img "Auralis — 4" [ref=f4e42]
+      - link "← Back to lobby" [ref=f4e43] [cursor=pointer]:
+        - /url: /projects
+  - contentinfo [ref=f4e44]:
+    - generic [ref=f4e45]:
+      - link "© thomas foundry" [ref=f4e46] [cursor=pointer]:
+        - /url: /
+      - link "Reach out" [ref=f4e47] [cursor=pointer]:
+        - /url: /contact
+    - generic [ref=f4e48]:
+      - generic [ref=f4e49]: Brand Designer | Freelance Consultant
+      - link "hello@tomdesign" [ref=f4e51] [cursor=pointer]:
+        - /url: mailto:hello@tom.design
+      - generic [ref=f4e52]:
+        - generic [ref=f4e53]:
+          - list [ref=f4e54]:
+            - listitem [ref=f4e55]:
+              - link "Home" [ref=f4e56] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f4e57]:
+              - link "Projects" [ref=f4e58] [cursor=pointer]:
+                - /url: /projects
+            - listitem [ref=f4e59]:
+              - link "Resume" [ref=f4e60] [cursor=pointer]:
+                - /url: /#resume
+            - listitem [ref=f4e61]:
+              - link "Testimonials" [ref=f4e62] [cursor=pointer]:
+                - /url: /#testimonial
+            - listitem [ref=f4e63]:
+              - link "Articles" [ref=f4e64] [cursor=pointer]:
+                - /url: /articles
+          - list [ref=f4e65]:
+            - listitem [ref=f4e66]:
+              - link "Linkedin" [ref=f4e67] [cursor=pointer]:
+                - /url: https://linkedin.com
+            - listitem [ref=f4e68]:
+              - link "Twitter" [ref=f4e69] [cursor=pointer]:
+                - /url: https://twitter.com
+            - listitem [ref=f4e70]:
+              - link "Behance" [ref=f4e71] [cursor=pointer]:
+                - /url: https://behance.com
+        - paragraph [ref=f4e72]:
+          - text: Made by
+          - link "Volt.Supply" [ref=f4e73] [cursor=pointer]:
+            - /url: https://volt.supply
+          - text: ", all rights reserved."
+  - generic [ref=f4e76]:
+    - generic [ref=f4e77]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f4e80]
+  - alert [ref=f4e84]

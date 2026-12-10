@@ -1,0 +1,36 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e7] [cursor=pointer]
+      - link [ref=f2e10] [cursor=pointer]:
+        - /url: ./
+        - paragraph [ref=f2e12]: © thomas foundry
+    - paragraph [ref=f2e17] [cursor=pointer]: Close
+    - main [ref=f2e19]:
+      - generic [ref=f2e20]:
+        - generic [ref=f2e21]:
+          - heading [level=3] [ref=f2e23]:
+            - link "Linkedin" [ref=f2e24] [cursor=pointer]:
+              - /url: https://linkedin.com
+          - heading [level=3] [ref=f2e26]:
+            - link "Twitter" [ref=f2e27] [cursor=pointer]:
+              - /url: https://twitter.com
+          - heading [level=3] [ref=f2e29]:
+            - link "Behance" [ref=f2e30] [cursor=pointer]:
+              - /url: https://behance.com
+        - generic [ref=f2e31]:
+          - link [ref=f2e33] [cursor=pointer]:
+            - /url: mailto:hello@tom.design
+            - heading "hello@tom.design" [level=2] [ref=f2e35]
+          - paragraph [ref=f2e38]: I’m most interested in working with founders, studios, and teams building products with a clear point of view. Projects where design is treated as part of the product itself, not just a layer added at the end. I enjoy shaping visual systems, refining interfaces, and helping ideas become more focused, intentional, and easier to understand.
+    - link [ref=f2e44] [cursor=pointer]:
+      - /url: https://framer.link/Cw2aN7f
+      - generic [ref=f2e48]:
+        - paragraph [ref=f2e50]: Use for Free
+        - paragraph [ref=f2e52]: Use for Free
+    - generic [ref=f2e58] [cursor=pointer]:
+      - paragraph [ref=f2e60]: More templates
+      - paragraph [ref=f2e62]: More templates
+  - link [ref=f2e63] [cursor=pointer]:
+    - /url: https://www.framer.com
+    - paragraph [ref=f2e68]: Create a free website with Framer, the website builder loved by startups, designers and agencies.

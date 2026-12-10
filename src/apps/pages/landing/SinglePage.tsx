@@ -14,6 +14,7 @@ import {
   contactDetails,
 } from "@constants/content";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { trackCVDownload } from "../../../utils/analytics";
 
 const SECTION_IDS = {
   intro: "intro",
@@ -273,6 +274,7 @@ const projects: Project[] = [
 
 export default function SinglePage() {
   const handleDownloadCV = () => {
+    trackCVDownload("hero_button");
     const link = document.createElement("a");
     link.href = "/ganesh-gnawali.pdf";
     link.download = "Ganesh-Gnawali-CV.pdf";

@@ -1,0 +1,432 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e5]:
+      - generic [ref=f6e7] [cursor=pointer]
+      - link [ref=f6e10] [cursor=pointer]:
+        - /url: ./
+        - paragraph [ref=f6e12]: © thomas foundry
+    - link [ref=f6e15] [cursor=pointer]:
+      - /url: ./contact
+      - paragraph [ref=f6e17]: Reach out
+    - main [ref=f6e24]:
+      - heading "A r t i c l e s & N e w s" [level=1] [ref=f6e27]:
+        - generic [ref=f6e28]:
+          - generic [ref=f6e29]: A
+          - generic [ref=f6e30]: r
+          - generic [ref=f6e31]: t
+          - generic [ref=f6e32]: i
+          - generic [ref=f6e33]: c
+          - generic [ref=f6e34]: l
+          - generic [ref=f6e35]: e
+          - generic [ref=f6e36]: s
+        - generic [ref=f6e37]:
+          - generic [ref=f6e38]: "&"
+          - generic [ref=f6e40]:
+            - generic [ref=f6e41]: "N"
+            - generic [ref=f6e42]: e
+            - generic [ref=f6e43]: w
+            - generic [ref=f6e44]: s
+      - generic [ref=f6e45]:
+        - link [ref=f6e46] [cursor=pointer]:
+          - /url: ./articles/generate-design-ideas
+          - generic [ref=f6e49]:
+            - img "Lilac Flower" [ref=f6e53]
+            - generic [ref=f6e54]:
+              - heading "Artificial Intelligence" [level=3] [ref=f6e56]
+              - heading "H a r n e s s i n g t h e P o w e r o f A I t o B u i l d S m a r t e r a n d M o r e E f f i c i e n t D e s i g n W o r k f l o w s ." [level=2] [ref=f6e59]:
+                - generic [ref=f6e60]:
+                  - generic [ref=f6e61]: H
+                  - generic [ref=f6e62]: a
+                  - generic [ref=f6e63]: r
+                  - generic [ref=f6e64]: "n"
+                  - generic [ref=f6e65]: e
+                  - generic [ref=f6e66]: s
+                  - generic [ref=f6e67]: s
+                  - generic [ref=f6e68]: i
+                  - generic [ref=f6e69]: "n"
+                  - generic [ref=f6e70]: g
+                - generic [ref=f6e71]:
+                  - generic [ref=f6e72]: t
+                  - generic [ref=f6e73]: h
+                  - generic [ref=f6e74]: e
+                - generic [ref=f6e75]:
+                  - generic [ref=f6e76]: P
+                  - generic [ref=f6e77]: o
+                  - generic [ref=f6e78]: w
+                  - generic [ref=f6e79]: e
+                  - generic [ref=f6e80]: r
+                - generic [ref=f6e81]:
+                  - generic [ref=f6e82]: o
+                  - generic [ref=f6e83]: f
+                - generic [ref=f6e84]:
+                  - generic [ref=f6e85]: A
+                  - generic [ref=f6e86]: I
+                - generic [ref=f6e87]:
+                  - generic [ref=f6e88]: t
+                  - generic [ref=f6e89]: o
+                - generic [ref=f6e90]:
+                  - generic [ref=f6e91]: B
+                  - generic [ref=f6e92]: u
+                  - generic [ref=f6e93]: i
+                  - generic [ref=f6e94]: l
+                  - generic [ref=f6e95]: d
+                - generic [ref=f6e96]:
+                  - generic [ref=f6e97]: S
+                  - generic [ref=f6e98]: m
+                  - generic [ref=f6e99]: a
+                  - generic [ref=f6e100]: r
+                  - generic [ref=f6e101]: t
+                  - generic [ref=f6e102]: e
+                  - generic [ref=f6e103]: r
+                - generic [ref=f6e104]:
+                  - generic [ref=f6e105]: a
+                  - generic [ref=f6e106]: "n"
+                  - generic [ref=f6e107]: d
+                - generic [ref=f6e108]:
+                  - generic [ref=f6e109]: M
+                  - generic [ref=f6e110]: o
+                  - generic [ref=f6e111]: r
+                  - generic [ref=f6e112]: e
+                - generic [ref=f6e113]:
+                  - generic [ref=f6e114]: E
+                  - generic [ref=f6e115]: f
+                  - generic [ref=f6e116]: f
+                  - generic [ref=f6e117]: i
+                  - generic [ref=f6e118]: c
+                  - generic [ref=f6e119]: i
+                  - generic [ref=f6e120]: e
+                  - generic [ref=f6e121]: "n"
+                  - generic [ref=f6e122]: t
+                - generic [ref=f6e123]:
+                  - generic [ref=f6e124]: D
+                  - generic [ref=f6e125]: e
+                  - generic [ref=f6e126]: s
+                  - generic [ref=f6e127]: i
+                  - generic [ref=f6e128]: g
+                  - generic [ref=f6e129]: "n"
+                - generic [ref=f6e130]:
+                  - generic [ref=f6e131]: W
+                  - generic [ref=f6e132]: o
+                  - generic [ref=f6e133]: r
+                  - generic [ref=f6e134]: k
+                  - generic [ref=f6e135]: f
+                  - generic [ref=f6e136]: l
+                  - generic [ref=f6e137]: o
+                  - generic [ref=f6e138]: w
+                  - generic [ref=f6e139]: s
+                  - generic [ref=f6e140]: .
+        - link [ref=f6e141] [cursor=pointer]:
+          - /url: ./articles/is-figma-all-you-need
+          - generic [ref=f6e144]:
+            - img "Yellow Flower" [ref=f6e148]
+            - generic [ref=f6e149]:
+              - heading "Design Systems" [level=3] [ref=f6e151]
+              - heading "C h o o s i n g t h e R i g h t P l a t f o r m a n d B u i l d i n g a P o r t f o l i o T h a t P r o p e r l y S h o w c a s e s Y o u r W o r k ." [level=2] [ref=f6e154]:
+                - generic [ref=f6e155]:
+                  - generic [ref=f6e156]: C
+                  - generic [ref=f6e157]: h
+                  - generic [ref=f6e158]: o
+                  - generic [ref=f6e159]: o
+                  - generic [ref=f6e160]: s
+                  - generic [ref=f6e161]: i
+                  - generic [ref=f6e162]: "n"
+                  - generic [ref=f6e163]: g
+                - generic [ref=f6e164]:
+                  - generic [ref=f6e165]: t
+                  - generic [ref=f6e166]: h
+                  - generic [ref=f6e167]: e
+                - generic [ref=f6e168]:
+                  - generic [ref=f6e169]: R
+                  - generic [ref=f6e170]: i
+                  - generic [ref=f6e171]: g
+                  - generic [ref=f6e172]: h
+                  - generic [ref=f6e173]: t
+                - generic [ref=f6e174]:
+                  - generic [ref=f6e175]: P
+                  - generic [ref=f6e176]: l
+                  - generic [ref=f6e177]: a
+                  - generic [ref=f6e178]: t
+                  - generic [ref=f6e179]: f
+                  - generic [ref=f6e180]: o
+                  - generic [ref=f6e181]: r
+                  - generic [ref=f6e182]: m
+                - generic [ref=f6e183]:
+                  - generic [ref=f6e184]: a
+                  - generic [ref=f6e185]: "n"
+                  - generic [ref=f6e186]: d
+                - generic [ref=f6e187]:
+                  - generic [ref=f6e188]: B
+                  - generic [ref=f6e189]: u
+                  - generic [ref=f6e190]: i
+                  - generic [ref=f6e191]: l
+                  - generic [ref=f6e192]: d
+                  - generic [ref=f6e193]: i
+                  - generic [ref=f6e194]: "n"
+                  - generic [ref=f6e195]: g
+                - generic [ref=f6e196]: a
+                - generic [ref=f6e198]:
+                  - generic [ref=f6e199]: P
+                  - generic [ref=f6e200]: o
+                  - generic [ref=f6e201]: r
+                  - generic [ref=f6e202]: t
+                  - generic [ref=f6e203]: f
+                  - generic [ref=f6e204]: o
+                  - generic [ref=f6e205]: l
+                  - generic [ref=f6e206]: i
+                  - generic [ref=f6e207]: o
+                - generic [ref=f6e208]:
+                  - generic [ref=f6e209]: T
+                  - generic [ref=f6e210]: h
+                  - generic [ref=f6e211]: a
+                  - generic [ref=f6e212]: t
+                - generic [ref=f6e213]:
+                  - generic [ref=f6e214]: P
+                  - generic [ref=f6e215]: r
+                  - generic [ref=f6e216]: o
+                  - generic [ref=f6e217]: p
+                  - generic [ref=f6e218]: e
+                  - generic [ref=f6e219]: r
+                  - generic [ref=f6e220]: l
+                  - generic [ref=f6e221]: "y"
+                - generic [ref=f6e222]:
+                  - generic [ref=f6e223]: S
+                  - generic [ref=f6e224]: h
+                  - generic [ref=f6e225]: o
+                  - generic [ref=f6e226]: w
+                  - generic [ref=f6e227]: c
+                  - generic [ref=f6e228]: a
+                  - generic [ref=f6e229]: s
+                  - generic [ref=f6e230]: e
+                  - generic [ref=f6e231]: s
+                - generic [ref=f6e232]:
+                  - generic [ref=f6e233]: "Y"
+                  - generic [ref=f6e234]: o
+                  - generic [ref=f6e235]: u
+                  - generic [ref=f6e236]: r
+                - generic [ref=f6e237]:
+                  - generic [ref=f6e238]: W
+                  - generic [ref=f6e239]: o
+                  - generic [ref=f6e240]: r
+                  - generic [ref=f6e241]: k
+                  - generic [ref=f6e242]: .
+        - link [ref=f6e243] [cursor=pointer]:
+          - /url: ./articles/finding-your-first-gig
+          - generic [ref=f6e246]:
+            - img "Orange Flower" [ref=f6e250]
+            - generic [ref=f6e251]:
+              - heading "Design" [level=3] [ref=f6e253]
+              - heading "B r e a k i n g I n t o t h e D e s i g n I n d u s t r y a n d F i n d i n g O p p o r t u n i t i e s W i t h o u t P r i o r E x p e r i e n c e ." [level=2] [ref=f6e256]:
+                - generic [ref=f6e257]:
+                  - generic [ref=f6e258]: B
+                  - generic [ref=f6e259]: r
+                  - generic [ref=f6e260]: e
+                  - generic [ref=f6e261]: a
+                  - generic [ref=f6e262]: k
+                  - generic [ref=f6e263]: i
+                  - generic [ref=f6e264]: "n"
+                  - generic [ref=f6e265]: g
+                - generic [ref=f6e266]:
+                  - generic [ref=f6e267]: I
+                  - generic [ref=f6e268]: "n"
+                  - generic [ref=f6e269]: t
+                  - generic [ref=f6e270]: o
+                - generic [ref=f6e271]:
+                  - generic [ref=f6e272]: t
+                  - generic [ref=f6e273]: h
+                  - generic [ref=f6e274]: e
+                - generic [ref=f6e275]:
+                  - generic [ref=f6e276]: D
+                  - generic [ref=f6e277]: e
+                  - generic [ref=f6e278]: s
+                  - generic [ref=f6e279]: i
+                  - generic [ref=f6e280]: g
+                  - generic [ref=f6e281]: "n"
+                - generic [ref=f6e282]:
+                  - generic [ref=f6e283]: I
+                  - generic [ref=f6e284]: "n"
+                  - generic [ref=f6e285]: d
+                  - generic [ref=f6e286]: u
+                  - generic [ref=f6e287]: s
+                  - generic [ref=f6e288]: t
+                  - generic [ref=f6e289]: r
+                  - generic [ref=f6e290]: "y"
+                - generic [ref=f6e291]:
+                  - generic [ref=f6e292]: a
+                  - generic [ref=f6e293]: "n"
+                  - generic [ref=f6e294]: d
+                - generic [ref=f6e295]:
+                  - generic [ref=f6e296]: F
+                  - generic [ref=f6e297]: i
+                  - generic [ref=f6e298]: "n"
+                  - generic [ref=f6e299]: d
+                  - generic [ref=f6e300]: i
+                  - generic [ref=f6e301]: "n"
+                  - generic [ref=f6e302]: g
+                - generic [ref=f6e303]:
+                  - generic [ref=f6e304]: O
+                  - generic [ref=f6e305]: p
+                  - generic [ref=f6e306]: p
+                  - generic [ref=f6e307]: o
+                  - generic [ref=f6e308]: r
+                  - generic [ref=f6e309]: t
+                  - generic [ref=f6e310]: u
+                  - generic [ref=f6e311]: "n"
+                  - generic [ref=f6e312]: i
+                  - generic [ref=f6e313]: t
+                  - generic [ref=f6e314]: i
+                  - generic [ref=f6e315]: e
+                  - generic [ref=f6e316]: s
+                - generic [ref=f6e317]:
+                  - generic [ref=f6e318]: W
+                  - generic [ref=f6e319]: i
+                  - generic [ref=f6e320]: t
+                  - generic [ref=f6e321]: h
+                  - generic [ref=f6e322]: o
+                  - generic [ref=f6e323]: u
+                  - generic [ref=f6e324]: t
+                - generic [ref=f6e325]:
+                  - generic [ref=f6e326]: P
+                  - generic [ref=f6e327]: r
+                  - generic [ref=f6e328]: i
+                  - generic [ref=f6e329]: o
+                  - generic [ref=f6e330]: r
+                - generic [ref=f6e331]:
+                  - generic [ref=f6e332]: E
+                  - generic [ref=f6e333]: x
+                  - generic [ref=f6e334]: p
+                  - generic [ref=f6e335]: e
+                  - generic [ref=f6e336]: r
+                  - generic [ref=f6e337]: i
+                  - generic [ref=f6e338]: e
+                  - generic [ref=f6e339]: "n"
+                  - generic [ref=f6e340]: c
+                  - generic [ref=f6e341]: e
+                  - generic [ref=f6e342]: .
+        - link [ref=f6e343] [cursor=pointer]:
+          - /url: ./articles/design-systems-in-the-age-of-ai
+          - generic [ref=f6e346]:
+            - img "Green Fern" [ref=f6e350]
+            - generic [ref=f6e351]:
+              - heading "Artificial Intelligence" [level=3] [ref=f6e353]
+              - heading "H o w A I i s t r a n s f o r m i n g t h e w a y w e b u i l d a n d s c a l e d e s i g n s y s t e m s ." [level=2] [ref=f6e356]:
+                - generic [ref=f6e357]:
+                  - generic [ref=f6e358]: H
+                  - generic [ref=f6e359]: o
+                  - generic [ref=f6e360]: w
+                - generic [ref=f6e361]:
+                  - generic [ref=f6e362]: A
+                  - generic [ref=f6e363]: I
+                - generic [ref=f6e364]:
+                  - generic [ref=f6e365]: i
+                  - generic [ref=f6e366]: s
+                - generic [ref=f6e367]:
+                  - generic [ref=f6e368]: t
+                  - generic [ref=f6e369]: r
+                  - generic [ref=f6e370]: a
+                  - generic [ref=f6e371]: "n"
+                  - generic [ref=f6e372]: s
+                  - generic [ref=f6e373]: f
+                  - generic [ref=f6e374]: o
+                  - generic [ref=f6e375]: r
+                  - generic [ref=f6e376]: m
+                  - generic [ref=f6e377]: i
+                  - generic [ref=f6e378]: "n"
+                  - generic [ref=f6e379]: g
+                - generic [ref=f6e380]:
+                  - generic [ref=f6e381]: t
+                  - generic [ref=f6e382]: h
+                  - generic [ref=f6e383]: e
+                - generic [ref=f6e384]:
+                  - generic [ref=f6e385]: w
+                  - generic [ref=f6e386]: a
+                  - generic [ref=f6e387]: "y"
+                - generic [ref=f6e388]:
+                  - generic [ref=f6e389]: w
+                  - generic [ref=f6e390]: e
+                - generic [ref=f6e391]:
+                  - generic [ref=f6e392]: b
+                  - generic [ref=f6e393]: u
+                  - generic [ref=f6e394]: i
+                  - generic [ref=f6e395]: l
+                  - generic [ref=f6e396]: d
+                - generic [ref=f6e397]:
+                  - generic [ref=f6e398]: a
+                  - generic [ref=f6e399]: "n"
+                  - generic [ref=f6e400]: d
+                - generic [ref=f6e401]:
+                  - generic [ref=f6e402]: s
+                  - generic [ref=f6e403]: c
+                  - generic [ref=f6e404]: a
+                  - generic [ref=f6e405]: l
+                  - generic [ref=f6e406]: e
+                - generic [ref=f6e407]:
+                  - generic [ref=f6e408]: d
+                  - generic [ref=f6e409]: e
+                  - generic [ref=f6e410]: s
+                  - generic [ref=f6e411]: i
+                  - generic [ref=f6e412]: g
+                  - generic [ref=f6e413]: "n"
+                - generic [ref=f6e414]:
+                  - generic [ref=f6e415]: s
+                  - generic [ref=f6e416]: "y"
+                  - generic [ref=f6e417]: s
+                  - generic [ref=f6e418]: t
+                  - generic [ref=f6e419]: e
+                  - generic [ref=f6e420]: m
+                  - generic [ref=f6e421]: s
+                  - generic [ref=f6e422]: .
+    - contentinfo [ref=f6e425]:
+      - link [ref=f6e427] [cursor=pointer]:
+        - /url: ./
+        - paragraph [ref=f6e429]: © thomas foundry
+      - link [ref=f6e431] [cursor=pointer]:
+        - /url: ./contact
+        - paragraph [ref=f6e433]: Reach out
+      - paragraph [ref=f6e435]:
+        - text: Made by
+        - link "Volt.Supply" [ref=f6e436] [cursor=pointer]:
+          - /url: https://volt.supply
+        - text: ", all rights reserved."
+      - generic [ref=f6e437]:
+        - paragraph [ref=f6e439]: Brand Designer | Freelance Consultant
+        - link [ref=f6e441] [cursor=pointer]:
+          - /url: "mailto: hello@tom.design"
+          - heading "hello@tomdesign" [level=2] [ref=f6e443]
+        - generic [ref=f6e444]:
+          - generic [ref=f6e445]:
+            - paragraph [ref=f6e447]:
+              - link "Home" [ref=f6e448] [cursor=pointer]:
+                - /url: ./projects
+            - paragraph [ref=f6e450]:
+              - link "Projects" [ref=f6e451] [cursor=pointer]:
+                - /url: ./projects
+            - paragraph [ref=f6e453]:
+              - link "Resume" [ref=f6e454] [cursor=pointer]:
+                - /url: ./#resume
+            - paragraph [ref=f6e456]:
+              - link "Testimonials" [ref=f6e457] [cursor=pointer]:
+                - /url: ./#testimonial
+            - paragraph [ref=f6e459]:
+              - link "Articles" [ref=f6e460] [cursor=pointer]:
+                - /url: ./articles
+          - generic [ref=f6e461]:
+            - paragraph [ref=f6e463]:
+              - link "Linkedin" [ref=f6e464] [cursor=pointer]:
+                - /url: https://linkedin.com
+            - paragraph [ref=f6e466]:
+              - link "Twitter" [ref=f6e467] [cursor=pointer]:
+                - /url: https://twitter.com
+            - paragraph [ref=f6e469]:
+              - link "Behance" [ref=f6e470] [cursor=pointer]:
+                - /url: https://behance.com
+    - link [ref=f6e472] [cursor=pointer]:
+      - /url: https://framer.link/Cw2aN7f
+      - generic [ref=f6e476]:
+        - paragraph [ref=f6e478]: Use for Free
+        - paragraph [ref=f6e480]: Use for Free
+    - generic [ref=f6e486] [cursor=pointer]:
+      - paragraph [ref=f6e488]: More templates
+      - paragraph [ref=f6e490]: More templates
+  - link [ref=f6e491] [cursor=pointer]:
+    - /url: https://www.framer.com
+    - paragraph [ref=f6e496]: Create a free website with Framer, the website builder loved by startups, designers and agencies.

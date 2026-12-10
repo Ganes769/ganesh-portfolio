@@ -1,0 +1,101 @@
+.hero {
+  --inset: var(--home-gutter);
+  position: relative;
+  isolation: isolate;
+  height: max(100svh, 50vw, 560px);
+  overflow: hidden;
+  background: var(--cream);
+  border-top: 1px solid rgb(46 42 20 / 8%);
+}
+
+.role, .title, .wordmark, .intro {
+  position: absolute;
+  left: var(--inset);
+}
+
+.role, .intro {
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.1px;
+  line-height: 1.35;
+}
+
+.role { top: 4.9%; }
+.role span { margin-inline: .32em; }
+
+.title {
+  top: 13%;
+  z-index: 2;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.03;
+}
+
+.title span {
+  display: block;
+  color: var(--muted);
+}
+
+.wordmark {
+  top: 24%;
+  color: var(--orange);
+  font-size: 26vw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+.portrait {
+  position: absolute;
+  bottom: 0;
+  right: 10.1%;
+  width: min(59.1%, 100svh);
+  height: auto;
+  pointer-events: none;
+}
+
+.intro { top: max(71%, calc(24% + 30vw)); width: min(25%, 420px); }
+.intro a { display: inline-block; margin-top: .9em; color: #b23811; font-weight: 600; letter-spacing: .02em; line-height: 1.33; }
+.intro a:hover, .intro a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+
+@media (min-width: 701px) and (max-width: 1199px) {
+  .title { font-size: 32px; }
+  .intro { width: 29%; }
+}
+
+@media (min-width: 701px) and (max-aspect-ratio: 6/5) {
+  .hero { height: max(74vw, 640px); }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 30px var(--inset) 32px;
+  }
+
+  .role, .title, .wordmark, .intro { position: static; }
+  .role { padding-right: 36px; }
+  .title { margin: 36px 0 0; font-size: 28px; }
+  .wordmark { font-size: 29vw; margin: 12vw 0 0; }
+  .portrait {
+    position: relative;
+    align-self: flex-end;
+    right: auto;
+    width: 92vw;
+    max-width: none;
+    margin: -37vw -3vw 0 0;
+  }
+  .intro { width: min(100%, 29em); padding-top: 40px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title, .portrait, .intro { animation: arrive .48s cubic-bezier(.2,.65,.3,1) both; }
+  .portrait { animation-delay: .06s; }
+  .intro { animation-delay: .1s; }
+}
+@keyframes arrive { from { opacity: .85; translate: 0 7px; } }

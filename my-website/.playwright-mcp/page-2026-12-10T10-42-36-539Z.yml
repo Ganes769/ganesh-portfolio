@@ -1,0 +1,200 @@
+- generic [active] [ref=f11e1]:
+  - navigation [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - button "Toggle menu" [ref=f11e4]
+      - link "© thomas foundry" [ref=f11e8] [cursor=pointer]:
+        - /url: /
+    - link "Reach out" [ref=f11e9] [cursor=pointer]:
+      - /url: /contact
+  - generic [ref=f11e10]: © thomas foundry
+  - generic [ref=f11e12]:
+    - generic [ref=f11e13]: Brand Designer | Freelance Consultant
+    - generic [ref=f11e14]: thomas
+    - generic:
+      - img "Thomas — Brand Designer"
+    - generic [ref=f11e17]:
+      - generic [ref=f11e18]:
+        - heading "Creative direction for bold founders." [level=1] [ref=f11e19]: Creative directionfor bold founders.
+        - paragraph [ref=f11e20]: Thomas works with founders and teams to shape brands that feel human, intentional, and easy to understand.
+        - link "See my work" [ref=f11e21] [cursor=pointer]:
+          - /url: "#work"
+      - generic [ref=f11e26]:
+        - button [ref=f11e27] [cursor=pointer]
+        - generic [ref=f11e30]: Showreel
+        - generic [ref=f11e31]: Curated visual stories
+    - generic [ref=f11e32]: Scroll
+  - generic [ref=f11e36]:
+    - heading "I work with founders and teams to translate complex ideas into brand systems that bring clarity, structure, and coherence to growing products and organizations." [level=2] [ref=f11e38]
+    - generic [ref=f11e40]:
+      - generic [ref=f11e41]: "20"
+      - generic [ref=f11e42]: "25"
+    - generic [ref=f11e43]:
+      - generic [ref=f11e47] [cursor=pointer]:
+        - generic [ref=f11e48]:
+          - heading "Strategy" [level=2] [ref=f11e49]
+          - generic [ref=f11e50]:
+            - generic [ref=f11e51]: Positioning
+            - generic [ref=f11e52]: Direction
+            - generic [ref=f11e53]: Alignment
+        - generic:
+          - paragraph [ref=f11e54]: I help teams define direction, make informed decisions, and align around a shared point of view.
+          - generic [ref=f11e55]:
+            - generic [ref=f11e56]: Positioning
+            - generic [ref=f11e57]: Direction
+            - generic [ref=f11e58]: Alignment
+      - generic [ref=f11e66] [cursor=pointer]:
+        - heading "Identity" [level=2] [ref=f11e67]
+        - generic [ref=f11e68]:
+          - generic [ref=f11e69]: Branding
+          - generic [ref=f11e70]: Typography
+          - generic [ref=f11e71]: Systems
+      - generic [ref=f11e79] [cursor=pointer]:
+        - heading "Digital" [level=2] [ref=f11e80]
+        - generic [ref=f11e81]:
+          - generic [ref=f11e82]: Web Design
+          - generic [ref=f11e83]: Motion
+          - generic [ref=f11e84]: UI
+    - generic [ref=f11e91]:
+      - generic [ref=f11e92]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e93]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e94]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e95]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e96]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e97]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e98]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+      - generic [ref=f11e99]: I work with ambitious brands ranging from web3 startups to established architecture studios. ◆
+  - generic [ref=f11e101]:
+    - generic [ref=f11e102]:
+      - generic [ref=f11e103]:
+        - heading "Recent work." [level=2] [ref=f11e104]
+        - paragraph [ref=f11e105]: (2023 — 2025)
+      - link "See all →" [ref=f11e106] [cursor=pointer]:
+        - /url: /projects
+    - generic [ref=f11e107]:
+      - link [ref=f11e109] [cursor=pointer]:
+        - /url: /projects/auralis
+        - img "Auralis" [ref=f11e112]
+        - generic [ref=f11e114]:
+          - heading "Auralis" [level=3] [ref=f11e115]
+          - paragraph [ref=f11e116]: A brand identity exploring artificial intelligence through translucency and human perception.
+      - link [ref=f11e121] [cursor=pointer]:
+        - /url: /projects/synta
+        - img "Synta" [ref=f11e124]
+        - generic [ref=f11e126]:
+          - heading "Synta" [level=3] [ref=f11e127]
+          - paragraph [ref=f11e128]: A tactile visual system expressing intelligence through structure and organic tension.
+      - link [ref=f11e133] [cursor=pointer]:
+        - /url: /projects/korop.co
+        - img "Korop.Co" [ref=f11e136]
+        - generic [ref=f11e138]:
+          - heading "Korop.Co" [level=3] [ref=f11e139]
+          - paragraph [ref=f11e140]: Minimal branding for an AI systems platform built on balance and control.
+      - link [ref=f11e145] [cursor=pointer]:
+        - /url: /projects/nexaformat
+        - img "Nexa Format" [ref=f11e148]
+        - generic [ref=f11e150]:
+          - heading "Nexa Format" [level=3] [ref=f11e151]
+          - paragraph [ref=f11e152]: Material-driven identity for generative intelligence and industrial automation.
+  - generic [ref=f11e158]:
+    - generic [ref=f11e159]:
+      - heading "I'm a designer and art director with over 25 years of experience." [level=2] [ref=f11e161]
+      - generic [ref=f11e163]:
+        - generic [ref=f11e164]:
+          - generic [ref=f11e165]:
+            - heading "Design Lead" [level=3] [ref=f11e166]
+            - generic [ref=f11e167]: Google
+          - generic [ref=f11e168]: 2022 — 2024
+        - generic [ref=f11e169]:
+          - generic [ref=f11e170]:
+            - heading "Product designer" [level=3] [ref=f11e171]
+            - generic [ref=f11e172]: Apple
+          - generic [ref=f11e173]: 2019 — 2022
+        - generic [ref=f11e174]:
+          - generic [ref=f11e175]:
+            - heading "Sr Graphic Designer" [level=3] [ref=f11e176]
+            - generic [ref=f11e177]: Meta
+          - generic [ref=f11e178]: 2016 — 2019
+        - generic [ref=f11e179]:
+          - generic [ref=f11e180]:
+            - heading "Graphic Designer" [level=3] [ref=f11e181]
+            - generic [ref=f11e182]: Adobe
+          - generic [ref=f11e183]: 2013 — 2016
+      - generic [ref=f11e185]:
+        - link "Connect on Linkedin →" [ref=f11e186] [cursor=pointer]:
+          - /url: https://linkedin.com
+        - link "Download CV" [ref=f11e187] [cursor=pointer]:
+          - /url: https://workspace.google.com/products/drive/
+    - img "Thomas — Designer" [ref=f11e191]
+  - blockquote [ref=f11e195]:
+    - heading "“Working together felt calm and intentional. Every decision was explained clearly, visuals were strong, and the final site feels thoughtful, confident, and easy to evolve over time.”" [level=2] [ref=f11e196]
+    - generic [ref=f11e200]:
+      - generic [ref=f11e201]: Emma Collins
+      - text: Creative Director at Studio North
+  - generic [ref=f11e203]:
+    - generic [ref=f11e204]:
+      - heading "Articles, News & Insight" [level=2] [ref=f11e205]
+      - link "See all →" [ref=f11e206] [cursor=pointer]:
+        - /url: /articles
+    - generic [ref=f11e207]:
+      - link "Harnessing the Power of AI to Build Smarter and More Efficient Design Workflows. Artificial Intelligence Harnessing the Power of AI to Build Smarter and More Efficient Design Workflows." [ref=f11e209] [cursor=pointer]:
+        - /url: /articles/generate-design-ideas
+        - img "Harnessing the Power of AI to Build Smarter and More Efficient Design Workflows." [ref=f11e212]
+        - generic [ref=f11e213]: Artificial Intelligence
+        - heading "Harnessing the Power of AI to Build Smarter and More Efficient Design Workflows." [level=3] [ref=f11e214]
+      - link "Choosing the Right Platform and Building a Portfolio That Properly Showcases Your Work. Design Systems Choosing the Right Platform and Building a Portfolio That Properly Showcases Your Work." [ref=f11e216] [cursor=pointer]:
+        - /url: /articles/is-figma-all-you-need
+        - img "Choosing the Right Platform and Building a Portfolio That Properly Showcases Your Work." [ref=f11e219]
+        - generic [ref=f11e220]: Design Systems
+        - heading "Choosing the Right Platform and Building a Portfolio That Properly Showcases Your Work." [level=3] [ref=f11e221]
+      - link "Breaking Into the Design Industry and Finding Opportunities Without Prior Experience. Design Breaking Into the Design Industry and Finding Opportunities Without Prior Experience." [ref=f11e223] [cursor=pointer]:
+        - /url: /articles/finding-your-first-gig
+        - img "Breaking Into the Design Industry and Finding Opportunities Without Prior Experience." [ref=f11e226]
+        - generic [ref=f11e227]: Design
+        - heading "Breaking Into the Design Industry and Finding Opportunities Without Prior Experience." [level=3] [ref=f11e228]
+  - contentinfo [ref=f11e229]:
+    - generic [ref=f11e230]:
+      - link "© thomas foundry" [ref=f11e231] [cursor=pointer]:
+        - /url: /
+      - link "Reach out" [ref=f11e232] [cursor=pointer]:
+        - /url: /contact
+    - generic [ref=f11e233]:
+      - generic [ref=f11e234]: Brand Designer | Freelance Consultant
+      - link "hello@tomdesign" [ref=f11e236] [cursor=pointer]:
+        - /url: mailto:hello@tom.design
+      - generic [ref=f11e237]:
+        - generic [ref=f11e238]:
+          - list [ref=f11e239]:
+            - listitem [ref=f11e240]:
+              - link "Home" [ref=f11e241] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f11e242]:
+              - link "Projects" [ref=f11e243] [cursor=pointer]:
+                - /url: /projects
+            - listitem [ref=f11e244]:
+              - link "Resume" [ref=f11e245] [cursor=pointer]:
+                - /url: /#resume
+            - listitem [ref=f11e246]:
+              - link "Testimonials" [ref=f11e247] [cursor=pointer]:
+                - /url: /#testimonial
+            - listitem [ref=f11e248]:
+              - link "Articles" [ref=f11e249] [cursor=pointer]:
+                - /url: /articles
+          - list [ref=f11e250]:
+            - listitem [ref=f11e251]:
+              - link "Linkedin" [ref=f11e252] [cursor=pointer]:
+                - /url: https://linkedin.com
+            - listitem [ref=f11e253]:
+              - link "Twitter" [ref=f11e254] [cursor=pointer]:
+                - /url: https://twitter.com
+            - listitem [ref=f11e255]:
+              - link "Behance" [ref=f11e256] [cursor=pointer]:
+                - /url: https://behance.com
+        - paragraph [ref=f11e257]:
+          - text: Made by
+          - link "Volt.Supply" [ref=f11e258] [cursor=pointer]:
+            - /url: https://volt.supply
+          - text: ", all rights reserved."
+  - generic [ref=f11e261]:
+    - generic [ref=f11e262]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f11e265]
+  - alert [ref=f11e269]

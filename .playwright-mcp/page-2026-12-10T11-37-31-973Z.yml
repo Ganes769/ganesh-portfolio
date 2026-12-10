@@ -1,0 +1,426 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation":
+      - link "Reach out" [ref=e4] [cursor=pointer]:
+        - /url: /contact
+      - generic:
+        - button "Open navigation menu" [ref=e5] [cursor=pointer]
+        - link "© Ganesh Gnawali" [ref=e7] [cursor=pointer]:
+          - /url: /
+    - main [ref=e8]:
+      - region "Ganesh Gnawali Software engineer." [ref=e9]:
+        - paragraph [ref=e10]: Software Engineer | London, UK
+        - heading "Ganesh Gnawali Software engineer." [level=1] [ref=e11]:
+          - text: Ganesh Gnawali
+          - generic [ref=e12]: Software engineer.
+        - generic [aria-hidden] [ref=e13]: ganesh
+        - img "A man in a red beanie and sweater working on a laptop"
+        - generic [ref=e14]:
+          - paragraph [ref=e15]: I build web and mobile apps, APIs, and AI tools. My recent work connects developers to their code and AI agents to the products they use.
+          - link "See my work" [ref=e16] [cursor=pointer]:
+            - /url: "#work"
+      - region "I build the interfaces people use and the APIs and AI tools that power them." [ref=e17]:
+        - heading "I build the interfaces people use and the APIs and AI tools that power them." [level=2] [ref=e18]:
+          - generic [ref=e19]:
+            - generic [ref=e20]: I build the interfaces people use
+            - generic [aria-hidden] [ref=e21]:
+              - generic [ref=e22]: I
+              - generic [ref=e23]: build
+              - generic [ref=e24]: the
+              - generic [ref=e25]: interfaces
+              - generic [ref=e26]: people
+              - generic [ref=e27]: use
+          - generic [ref=e29]:
+            - generic [ref=e30]: and the APIs and AI tools that power them.
+            - generic [aria-hidden] [ref=e31]:
+              - generic [ref=e32]: and
+              - generic [ref=e33]: the
+              - generic [ref=e34]: APIs
+              - generic [ref=e35]: and
+              - generic [ref=e36]: AI
+              - generic [ref=e37]: tools
+              - generic [ref=e38]: that
+              - generic [ref=e39]: power
+              - generic [ref=e40]: them.
+        - article [ref=e41]:
+          - generic [ref=e42]:
+            - heading "Web & mobile" [level=3] [ref=e43]:
+              - generic [ref=e44]:
+                - generic [ref=e45]: Web & mobile
+                - generic [aria-hidden] [ref=e46]:
+                  - generic [ref=e47]: Web
+                  - generic [ref=e48]: "&"
+                  - generic [ref=e49]: mobile
+            - paragraph [ref=e50]:
+              - generic [ref=e51]:
+                - generic [ref=e52]: I build accessible React interfaces, from a Markdown editor for writers to offline shift tracking for firefighters.
+                - generic [aria-hidden] [ref=e53]:
+                  - generic [ref=e54]: I
+                  - generic [ref=e55]: build
+                  - generic [ref=e56]: accessible
+                  - generic [ref=e57]: React
+                  - generic [ref=e58]: interfaces,
+                  - generic [ref=e59]: from
+                  - generic [ref=e60]: a
+                  - generic [ref=e61]: Markdown
+                  - generic [ref=e62]: editor
+                  - generic [ref=e63]: for
+                  - generic [ref=e64]: writers
+                  - generic [ref=e65]: to
+                  - generic [ref=e66]: offline
+                  - generic [ref=e67]: shift
+                  - generic [ref=e68]: tracking
+                  - generic [ref=e69]: for
+                  - generic [ref=e70]: firefighters.
+          - list "Web & mobile technologies" [ref=e71]:
+            - listitem [ref=e72]: React
+            - listitem [ref=e73]: TypeScript
+            - listitem [ref=e74]: Next.js
+            - listitem [ref=e75]: React Native
+        - article [ref=e78]:
+          - generic [ref=e79]:
+            - heading "APIs & data" [level=3] [ref=e80]:
+              - generic [ref=e81]:
+                - generic [ref=e82]: APIs & data
+                - generic [aria-hidden] [ref=e83]:
+                  - generic [ref=e84]: APIs
+                  - generic [ref=e85]: "&"
+                  - generic [ref=e86]: data
+            - paragraph [ref=e87]:
+              - generic [ref=e88]:
+                - generic [ref=e89]: I design authenticated APIs for recruitment, image processing, and tools that people and agents can use together.
+                - generic [aria-hidden] [ref=e90]:
+                  - generic [ref=e91]: I
+                  - generic [ref=e92]: design
+                  - generic [ref=e93]: authenticated
+                  - generic [ref=e94]: APIs
+                  - generic [ref=e95]: for
+                  - generic [ref=e96]: recruitment,
+                  - generic [ref=e97]: image
+                  - generic [ref=e98]: processing,
+                  - generic [ref=e99]: and
+                  - generic [ref=e100]: tools
+                  - generic [ref=e101]: that
+                  - generic [ref=e102]: people
+                  - generic [ref=e103]: and
+                  - generic [ref=e104]: agents
+                  - generic [ref=e105]: can
+                  - generic [ref=e106]: use
+                  - generic [ref=e107]: together.
+          - list "APIs & data technologies" [ref=e108]:
+            - listitem [ref=e109]: Node.js
+            - listitem [ref=e110]: Fastify
+            - listitem [ref=e111]: FastAPI
+            - listitem [ref=e112]: PostgreSQL
+        - article [ref=e115]:
+          - generic [ref=e116]:
+            - heading "AI engineering" [level=3] [ref=e117]:
+              - generic [ref=e118]:
+                - generic [ref=e119]: AI engineering
+                - generic [aria-hidden] [ref=e120]:
+                  - generic [ref=e121]: AI
+                  - generic [ref=e122]: engineering
+            - paragraph [ref=e123]:
+              - generic [ref=e124]:
+                - generic [ref=e125]: I connect language models to codebases and live tools using retrieval, local inference, and remote MCP servers.
+                - generic [aria-hidden] [ref=e126]:
+                  - generic [ref=e127]: I
+                  - generic [ref=e128]: connect
+                  - generic [ref=e129]: language
+                  - generic [ref=e130]: models
+                  - generic [ref=e131]: to
+                  - generic [ref=e132]: codebases
+                  - generic [ref=e133]: and
+                  - generic [ref=e134]: live
+                  - generic [ref=e135]: tools
+                  - generic [ref=e136]: using
+                  - generic [ref=e137]: retrieval,
+                  - generic [ref=e138]: local
+                  - generic [ref=e139]: inference,
+                  - generic [ref=e140]: and
+                  - generic [ref=e141]: remote
+                  - generic [ref=e142]: MCP
+                  - generic [ref=e143]: servers.
+          - list "AI engineering technologies" [ref=e144]:
+            - listitem [ref=e145]: RAG
+            - listitem [ref=e146]: MCP
+            - listitem [ref=e147]: Qdrant
+            - listitem [ref=e148]: Ollama
+      - generic [ref=e152]:
+        - generic [ref=e153]:
+          - heading "Selected projects." [level=2] [ref=e155]:
+            - generic [ref=e156]:
+              - generic [ref=e157]: Selected projects.
+              - generic [aria-hidden] [ref=e158]:
+                - generic [ref=e159]: Selected
+                - generic [ref=e160]: projects.
+          - link "See all →" [ref=e161] [cursor=pointer]:
+            - /url: /projects
+        - generic [ref=e162]:
+          - link "Full-stack MCP Issue Tracker Full-stack issue tracker with remote MCP for AI agents MCP Issue Tracker technologies" [ref=e163] [cursor=pointer]:
+            - /url: /projects/mcp-issue-tracker
+            - generic [ref=e164]:
+              - generic [ref=e165]:
+                - text: Full-stack
+                - generic [aria-hidden] [ref=e166]: ↗
+              - heading "MCP Issue Tracker" [level=3] [ref=e167]
+            - generic [ref=e168]:
+              - paragraph [ref=e169]:
+                - generic [ref=e170]:
+                  - generic [ref=e171]: Full-stack issue tracker with remote MCP for AI agents
+                  - generic [aria-hidden] [ref=e172]:
+                    - generic [ref=e173]: Full-stack
+                    - generic [ref=e174]: issue
+                    - generic [ref=e175]: tracker
+                    - generic [ref=e176]: with
+                    - generic [ref=e177]: remote
+                    - generic [ref=e178]: MCP
+                    - generic [ref=e179]: for
+                    - generic [ref=e180]: AI
+                    - generic [ref=e181]: agents
+              - list "MCP Issue Tracker technologies" [ref=e182]:
+                - listitem [ref=e183]: React
+                - listitem [ref=e184]: Fastify
+                - listitem [ref=e185]: Better Auth
+                - listitem [ref=e186]: Turso
+          - link "Full-stack WikiMasters Knowledge-sharing platform with rich Markdown editing WikiMasters technologies" [ref=e187] [cursor=pointer]:
+            - /url: /projects/wikimasters
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - text: Full-stack
+                - generic [aria-hidden] [ref=e190]: ↗
+              - heading "WikiMasters" [level=3] [ref=e191]
+            - generic [ref=e192]:
+              - paragraph [ref=e193]:
+                - generic [ref=e194]:
+                  - generic [ref=e195]: Knowledge-sharing platform with rich Markdown editing
+                  - generic [aria-hidden] [ref=e196]:
+                    - generic [ref=e197]: Knowledge-sharing
+                    - generic [ref=e198]: platform
+                    - generic [ref=e199]: with
+                    - generic [ref=e200]: rich
+                    - generic [ref=e201]: Markdown
+                    - generic [ref=e202]: editing
+              - list "WikiMasters technologies" [ref=e203]:
+                - listitem [ref=e204]: Next.js
+                - listitem [ref=e205]: React
+                - listitem [ref=e206]: TypeScript
+                - listitem [ref=e207]: Markdown
+          - link "Full-stack DevPilot AI-powered codebase Q&A with RAG DevPilot technologies" [ref=e208] [cursor=pointer]:
+            - /url: /projects/devpilot
+            - generic [ref=e209]:
+              - generic [ref=e210]:
+                - text: Full-stack
+                - generic [aria-hidden] [ref=e211]: ↗
+              - heading "DevPilot" [level=3] [ref=e212]
+            - generic [ref=e213]:
+              - paragraph [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e216]: AI-powered codebase Q&A with RAG
+                  - generic [aria-hidden] [ref=e217]:
+                    - generic [ref=e218]: AI-powered
+                    - generic [ref=e219]: codebase
+                    - generic [ref=e220]: Q&A
+                    - generic [ref=e221]: with
+                    - generic [ref=e222]: RAG
+              - list "DevPilot technologies" [ref=e223]:
+                - listitem [ref=e224]: Python
+                - listitem [ref=e225]: FastAPI
+                - listitem [ref=e226]: Qdrant
+                - listitem [ref=e227]: Ollama
+          - link "Full-stack Image Processing API Cloudinary-style upload, transform, and retrieval Image Processing API technologies" [ref=e228] [cursor=pointer]:
+            - /url: /projects/image-processing-api
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - text: Full-stack
+                - generic [aria-hidden] [ref=e231]: ↗
+              - heading "Image Processing API" [level=3] [ref=e232]
+            - generic [ref=e233]:
+              - paragraph [ref=e234]:
+                - generic [ref=e235]:
+                  - generic [ref=e236]: Cloudinary-style upload, transform, and retrieval
+                  - generic [aria-hidden] [ref=e237]:
+                    - generic [ref=e238]: Cloudinary-style
+                    - generic [ref=e239]: upload,
+                    - generic [ref=e240]: transform,
+                    - generic [ref=e241]: and
+                    - generic [ref=e242]: retrieval
+              - list "Image Processing API technologies" [ref=e243]:
+                - listitem [ref=e244]: Node.js
+                - listitem [ref=e245]: Express
+                - listitem [ref=e246]: Sharp
+                - listitem [ref=e247]: Cloudinary
+      - generic [ref=e248]:
+        - heading "About me" [level=2] [ref=e249]
+        - paragraph [ref=e250]: I’m Ganesh, a software engineer based in London. I studied computer science in Butwal and London. My work spans recruitment software, mobile apps for field teams, and tools that let developers ask questions about their code.
+        - paragraph [ref=e251]: I care about accessible interfaces, readable code, and dependable APIs. I’m open to junior and graduate software engineering roles across the UK and have the right to work here.
+        - link "Download my CV (PDF) ↓" [ref=e252] [cursor=pointer]:
+          - /url: /ganesh-gnawali.pdf
+        - heading "Experience" [level=2] [ref=e253]
+        - group [ref=e254]:
+          - generic "Software Engineer Skillrank.io · Delaware, USA Dec 2019 – Oct 2026" [ref=e255] [cursor=pointer]:
+            - generic [ref=e256]:
+              - strong [ref=e257]: Software Engineer
+              - generic [ref=e258]: Skillrank.io · Delaware, USA
+            - generic [ref=e259]: Dec 2019 – Oct 2026
+            - generic [aria-hidden] [ref=e260]: +
+        - group [ref=e261]:
+          - generic "Frontend Developer Intern LogicaBeans Pvt. Ltd. · Kathmandu, Nepal May 2017 – Sep 2018" [ref=e262] [cursor=pointer]:
+            - generic [ref=e263]:
+              - strong [ref=e264]: Frontend Developer Intern
+              - generic [ref=e265]: LogicaBeans Pvt. Ltd. · Kathmandu, Nepal
+            - generic [ref=e266]: May 2017 – Sep 2018
+            - generic [aria-hidden] [ref=e267]: +
+        - group [ref=e268]:
+          - generic "Founding Member CSIT Association · Butwal, Nepal Mar 2017 – Apr 2024" [ref=e269] [cursor=pointer]:
+            - generic [ref=e270]:
+              - strong [ref=e271]: Founding Member
+              - generic [ref=e272]: CSIT Association · Butwal, Nepal
+            - generic [ref=e273]: Mar 2017 – Apr 2024
+            - generic [aria-hidden] [ref=e274]: +
+      - generic [ref=e275]:
+        - heading "Education" [level=2] [ref=e276]
+        - article [ref=e277]:
+          - generic [ref=e278]:
+            - heading "MSc Computer Science" [level=3] [ref=e279]
+            - paragraph [ref=e280]: University of East London
+            - paragraph [ref=e281]: 2025 – 2026 · London, UK
+          - generic [ref=e282]:
+            - paragraph [ref=e283]: Distinction. Advanced Software Engineering (92%), Cloud Computing (91%), and Artificial Intelligence (91%).
+            - paragraph [ref=e284]: "Dissertation: Autonomous trading agent using news and market data fusion. Awarded a distinction."
+        - article [ref=e285]:
+          - generic [ref=e286]:
+            - heading "BSc Computer Science" [level=3] [ref=e287]
+            - paragraph [ref=e288]: Tribhuvan University
+            - paragraph [ref=e289]: 2019 – 2024 · Butwal, Nepal
+          - paragraph [ref=e291]: Distinction. Studied data structures and algorithms, database systems, operating systems, software engineering, and artificial intelligence.
+        - heading "Certifications" [level=3] [ref=e292]
+        - list [ref=e293]:
+          - listitem [ref=e294]: AI Fluency Certification · Anthropic, 2026
+          - listitem [ref=e295]: AWS Academy Graduate · AWS, 2026
+      - generic [ref=e296]:
+        - heading "Skills & tools" [level=2] [ref=e297]
+        - generic [ref=e298]:
+          - heading "Frontend & mobile" [level=3] [ref=e299]
+          - list "Frontend & mobile" [ref=e300]:
+            - listitem [ref=e301]: React
+            - listitem [ref=e302]: Next.js
+            - listitem [ref=e303]: React Native
+            - listitem [ref=e304]: TypeScript
+            - listitem [ref=e305]: JavaScript
+            - listitem [ref=e306]: HTML & CSS
+            - listitem [ref=e307]: Sass
+            - listitem [ref=e308]: Tailwind CSS
+            - listitem [ref=e309]: Vite
+        - generic [ref=e310]:
+          - heading "Backend & data" [level=3] [ref=e311]
+          - list "Backend & data" [ref=e312]:
+            - listitem [ref=e313]: Python
+            - listitem [ref=e314]: Java
+            - listitem [ref=e315]: Node.js
+            - listitem [ref=e316]: Express
+            - listitem [ref=e317]: Fastify
+            - listitem [ref=e318]: FastAPI
+            - listitem [ref=e319]: REST APIs
+            - listitem [ref=e320]: GraphQL
+            - listitem [ref=e321]: Microservices
+            - listitem [ref=e322]: Asynchronous programming
+            - listitem [ref=e323]: SQL
+            - listitem [ref=e324]: PostgreSQL
+            - listitem [ref=e325]: MySQL
+            - listitem [ref=e326]: Transact-SQL
+            - listitem [ref=e327]: MongoDB
+            - listitem [ref=e328]: Redis
+            - listitem [ref=e329]: Celery
+            - listitem [ref=e330]: Drizzle ORM
+            - listitem [ref=e331]: Turso
+        - generic [ref=e332]:
+          - heading "AI & agents" [level=3] [ref=e333]
+          - list "AI & agents" [ref=e334]:
+            - listitem [ref=e335]: MCP
+            - listitem [ref=e336]: RAG
+            - listitem [ref=e337]: Qdrant
+            - listitem [ref=e338]: Ollama
+            - listitem [ref=e339]: LangChain
+            - listitem [ref=e340]: LangGraph
+            - listitem [ref=e341]: LLM integration
+            - listitem [ref=e342]: Agent tooling
+        - generic [ref=e343]:
+          - heading "Cloud & infrastructure" [level=3] [ref=e344]
+          - list "Cloud & infrastructure" [ref=e345]:
+            - listitem [ref=e346]: AWS
+            - listitem [ref=e347]: Lambda
+            - listitem [ref=e348]: S3
+            - listitem [ref=e349]: Cognito
+            - listitem [ref=e350]: Step Functions
+            - listitem [ref=e351]: EC2
+            - listitem [ref=e352]: RDS
+            - listitem [ref=e353]: DynamoDB
+            - listitem [ref=e354]: CloudWatch
+            - listitem [ref=e355]: API Gateway
+            - listitem [ref=e356]: Serverless
+            - listitem [ref=e357]: Cloudflare Workers
+            - listitem [ref=e358]: Docker
+            - listitem [ref=e359]: Vercel
+            - listitem [ref=e360]: CI/CD
+        - generic [ref=e361]:
+          - heading "Tools & collaboration" [level=3] [ref=e362]
+          - list "Tools & collaboration" [ref=e363]:
+            - listitem [ref=e364]: Git
+            - listitem [ref=e365]: GitHub
+            - listitem [ref=e366]: GitLab
+            - listitem [ref=e367]: Bitbucket
+            - listitem [ref=e368]: Sourcetree
+            - listitem [ref=e369]: Postman
+            - listitem [ref=e370]: Jira
+            - listitem [ref=e371]: Confluence
+            - listitem [ref=e372]: ClickUp
+            - listitem [ref=e373]: Zoho
+            - listitem [ref=e374]: Agile
+            - listitem [ref=e375]: Scrum
+            - listitem [ref=e376]: Kanban
+            - listitem [ref=e377]: Code review
+            - listitem [ref=e378]: Pair programming
+            - listitem [ref=e379]: Testing
+            - listitem [ref=e380]: Technical documentation
+        - paragraph [ref=e381]:
+          - strong [ref=e382]: Languages
+          - text: · English (advanced), Hindi (intermediate)
+      - generic [ref=e383]:
+        - heading "Outside engineering" [level=2] [ref=e384]
+        - paragraph [ref=e385]: I photograph landscapes and nature, often while trekking. I aim to read a book each month, from software engineering to fiction. I also follow technical blogs and explore open-source projects on GitHub.
+        - link "My photography on Pexels ↗" [ref=e386] [cursor=pointer]:
+          - /url: https://www.pexels.com/@lostsoul16/
+    - contentinfo [ref=e387]:
+      - generic [ref=e388]:
+        - paragraph [ref=e389]: Software Engineer · London, UK
+        - link "ganeshsnawali@gmail.com" [ref=e390] [cursor=pointer]:
+          - /url: mailto:ganeshsnawali@gmail.com
+        - generic [ref=e391]:
+          - navigation "Footer" [ref=e392]:
+            - link "Home" [ref=e393] [cursor=pointer]:
+              - /url: /
+            - link "Projects" [ref=e394] [cursor=pointer]:
+              - /url: /projects
+            - link "Experience" [ref=e395] [cursor=pointer]:
+              - /url: /#resume
+            - link "Education" [ref=e396] [cursor=pointer]:
+              - /url: /#education
+            - link "Skills" [ref=e397] [cursor=pointer]:
+              - /url: /#skills
+            - link "Contact" [ref=e398] [cursor=pointer]:
+              - /url: /contact
+          - generic [ref=e399]:
+            - link "GitHub ↗" [ref=e400] [cursor=pointer]:
+              - /url: https://github.com/Ganes769
+            - link "LinkedIn ↗" [ref=e401] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/ganesh-gnawali-5638181a0/
+            - link "Pexels ↗" [ref=e402] [cursor=pointer]:
+              - /url: https://www.pexels.com/@lostsoul16/
+        - paragraph [ref=e403]: © Ganesh Gnawali
+  - generic [ref=e406]:
+    - generic [ref=e407]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=e410]
+  - alert [ref=e414]
