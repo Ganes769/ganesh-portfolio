@@ -25,3 +25,13 @@ dist-ssr
 
 # Package manager
 bun.lockb
+
+# Next.js build and local development
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+.playwright-mcp/
+.netlify/

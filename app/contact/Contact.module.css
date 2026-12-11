@@ -1,0 +1,135 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(max-content, 37.4svh) 1fr;
+  min-height: max(100svh, 32rem);
+  padding-left: 13.35%;
+  overflow: clip;
+  background: var(--orange);
+  color: var(--cream);
+}
+
+.art {
+  position: absolute;
+  inset: .22vw 0 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(to right, transparent 75.9%, var(--cream) 75.9%);
+  pointer-events: none;
+}
+
+.portrait {
+  position: absolute;
+  right: 3.1%;
+  bottom: -2.5%;
+  width: min(58%, 112svh);
+  height: auto;
+}
+
+.socials, .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5em 1.55em;
+  font-weight: 600;
+}
+
+.socials {
+  align-self: start;
+  padding-top: 4.55svh;
+  font-size: clamp(1rem, .9vw, 2rem);
+}
+
+.details {
+  align-self: start;
+  padding-bottom: 3rem;
+}
+
+.email {
+  display: inline-block;
+  font-size: clamp(2rem, 4.4vw, 12rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+
+.intro {
+  margin-top: 7.25svh;
+  width: clamp(17rem, 22.4vw, 48rem);
+  font-size: clamp(1rem, .9vw, 2rem);
+  font-weight: 450;
+  line-height: 1.36;
+  letter-spacing: -.015em;
+}
+
+.links {
+  margin-top: 1.5em;
+  font-size: .92em;
+}
+
+.page a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .16em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    background: var(--cream);
+  }
+
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--orange);
+    transform-origin: left;
+    animation: panel-enter 520ms var(--enter-ease) backwards;
+  }
+
+  .portrait { animation: portrait-enter 600ms var(--enter-ease) 70ms backwards; }
+
+  .socials, .email, .intro {
+    animation: var(--text-entrance);
+  }
+  .email { animation-delay: 160ms; }
+  .intro { animation-delay: 220ms; }
+}
+
+@keyframes panel-enter {
+  from { transform: scaleX(0); }
+}
+
+@keyframes portrait-enter {
+  from { opacity: 0; transform: translateX(min(5vw, 64px)); }
+}
+
+@media (max-width: 760px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: 100svh;
+  }
+
+  .socials { padding: 5.5rem 5vw 0; }
+  .details { width: 100%; padding: clamp(3rem, 9svh, 6rem) 5vw 2rem; }
+  .email { max-width: 100%; font-size: 7.55vw; overflow-wrap: anywhere; }
+  .intro { margin-top: 2rem; width: min(100%, 38ch); }
+
+  .art {
+    position: relative;
+    inset: auto;
+    margin-top: auto;
+    background: linear-gradient(to right, transparent 72%, var(--cream) 72%);
+  }
+
+  .portrait {
+    position: static;
+    display: block;
+    width: min(96%, 31rem);
+    margin-left: auto;
+  }
+}
