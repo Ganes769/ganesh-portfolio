@@ -1,5 +1,5 @@
 import Link from "next/link";
-import TypeOnView from "./TypeOnView";
+import RevealOnView from "./RevealOnView";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/lib/data";
 
@@ -20,7 +20,7 @@ export default function WorkSection() {
                 lineHeight: 1.1,
               }}
             >
-              <TypeOnView text="Selected projects." />
+              <RevealOnView>Selected projects.</RevealOnView>
             </h2>
           </div>
           <Link

@@ -11,6 +11,12 @@ export const profile = {
   photography: "https://www.pexels.com/@lostsoul16/",
 };
 
+export const heroPortrait = {
+  src: "/33fc552b-3915-40b9-80b0-373b2e916306.png",
+  width: 1274,
+  height: 1235,
+};
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },

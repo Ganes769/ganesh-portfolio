@@ -1,27 +1,47 @@
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { profile, socialLinks } from "@/lib/data";
+import { heroPortrait, profile, socialLinks } from "@/lib/data";
+import styles from "./Contact.module.css";
 
 export const metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
-      <main id="main-content" tabIndex={-1} className="portfolio-page">
-        <p className="mb-4 text-muted">{profile.name} · {profile.location}</p>
-        <h1 className="portfolio-title">Get in touch</h1>
-        <p className="mt-6 max-w-[50ch] text-xl leading-relaxed">I’m looking for junior and graduate software engineering opportunities across the UK. I have the right to work here and am open to remote, hybrid, and on-site teams.</p>
-        <div className="mt-10 flex flex-col items-start gap-3">
-          <a className="portfolio-link break-all text-[clamp(20px,3vw,48px)]" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a className="portfolio-link" href={profile.phoneHref}>{profile.phone}</a>
+      <Navbar variant="contact" />
+      <main id="main-content" tabIndex={-1} className={styles.page}>
+        <nav className={styles.socials} aria-label="Social profiles">
+          {socialLinks.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+        </nav>
+
+        <div className={styles.details}>
+          <h1>
+            <span className="sr-only">Reach out to {profile.name} at </span>
+            <a className={styles.email} href={`mailto:${profile.email}`}>{profile.email}</a>
+          </h1>
+          <div className={styles.intro}>
+            <p>
+              I’m looking for junior and graduate software engineering opportunities
+              across the UK. I have the right to work here and am open to remote,
+              hybrid, and on-site teams.
+            </p>
+            <div className={styles.links}>
+              <a href={profile.phoneHref}>{profile.phone}</a>
+              <a href={profile.cv} download>Download CV <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
         </div>
-        <div className="mt-10 flex flex-wrap gap-6">
-          {socialLinks.map(link => <a key={link.href} className="portfolio-link" href={link.href}>{link.label} ↗</a>)}
-          <a className="portfolio-link" href={profile.cv} download>Download CV (PDF) ↓</a>
+
+        <div className={styles.art}>
+          <Image
+            {...heroPortrait}
+            className={styles.portrait}
+            alt=""
+            sizes="(max-width: 760px) 96vw, 58vw"
+            preload
+          />
         </div>
       </main>
-      <Footer />
     </>
   );
 }

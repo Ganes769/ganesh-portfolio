@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/lib/data";
 import TagList from "./TagList";
-import TypeOnView from "./TypeOnView";
+import RevealOnView from "./RevealOnView";
 
 const covers = [
   "bg-[#342f26] text-[#fff2de]",
@@ -23,7 +23,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         </h3>
       </div>
       <div className="pt-4">
-        <p className="max-w-[40ch] font-medium leading-snug"><TypeOnView text={project.tagline} /></p>
+        <p className="max-w-[40ch] font-medium leading-snug"><RevealOnView>{project.tagline}</RevealOnView></p>
         <TagList items={project.technologies.slice(0, 4)} label={`${project.title} technologies`} className="mt-3" />
       </div>
     </Link>

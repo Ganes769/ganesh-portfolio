@@ -6,6 +6,8 @@
   --dark: #2e2a14;
   --muted: #686a62;
   --dark-surface: #262626;
+  --enter-ease: cubic-bezier(.22, 1, .36, 1);
+  --text-entrance: fade-up 420ms var(--enter-ease) 110ms backwards;
 }
 
 @theme inline {
@@ -60,24 +62,15 @@ body {
 .home-page > footer > div { padding-inline: var(--home-gutter); }
 .home-page > footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 
-.typed-text > [aria-hidden] { display: none; }
+.reveal-on-view { display: block; }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .typed-text > :first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .typed-text > [aria-hidden] { display: inline; }
-  .typed-word {
-    display: inline-block;
-    mask-image: linear-gradient(90deg, black 44%, transparent 56%);
-    mask-size: 240% 100%;
-    mask-repeat: no-repeat;
-  }
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-on-view:not([data-visible]) { opacity: 0; }
+  .reveal-on-view[data-visible] { animation: var(--text-entrance); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 @media (max-width: 700px) {

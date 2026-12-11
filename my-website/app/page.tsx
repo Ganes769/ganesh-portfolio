@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="home-page overflow-x-clip">
-      <Navbar home />
+      <Navbar variant="home" />
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <WhatIDoSection />

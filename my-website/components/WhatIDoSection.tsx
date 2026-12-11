@@ -1,5 +1,5 @@
 import { services } from "@/lib/data";
-import TypeOnView from "./TypeOnView";
+import RevealOnView from "./RevealOnView";
 import TagList from "./TagList";
 import styles from "./Services.module.css";
 
@@ -13,17 +13,17 @@ export default function WhatIDoSection() {
   return (
     <section className="home-section bg-cream border-t border-dark/10" aria-labelledby="services-heading">
       <h2 id="services-heading" className={styles.heading}>
-        <TypeOnView text="I build the interfaces people use" />{" "}
-        <span className="text-muted">
-          <TypeOnView delay={0.7} text="and the APIs and AI tools that power them." />
-        </span>
+        <RevealOnView>
+          I build the interfaces people use{" "}
+          <span className="text-muted">and the APIs and AI tools that power them.</span>
+        </RevealOnView>
       </h2>
 
       {services.map(({ title, description, tags }, index) => (
         <article key={title} className={styles.row}>
           <div className={styles.copy}>
-            <h3><TypeOnView text={title} /></h3>
-            <p><TypeOnView text={description} delay={0.12} /></p>
+            <h3><RevealOnView>{title}</RevealOnView></h3>
+            <p><RevealOnView>{description}</RevealOnView></p>
           </div>
           <TagList items={tags} label={`${title} technologies`} className={styles.tags} />
           <svg className={styles.symbol} viewBox="0 0 24 24" aria-hidden="true" fill="none"

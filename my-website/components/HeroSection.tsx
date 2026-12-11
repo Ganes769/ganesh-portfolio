@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { heroPortrait } from "@/lib/data";
 import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
@@ -17,9 +18,7 @@ export default function HeroSection() {
       <div aria-hidden="true" className={styles.wordmark}>ganesh</div>
       <Image
         className={styles.portrait}
-        src="/33fc552b-3915-40b9-80b0-373b2e916306.png"
-        width={1274}
-        height={1235}
+        {...heroPortrait}
         sizes="(max-width: 700px) 92vw, 59vw"
         alt="A man in a red beanie and sweater working on a laptop"
         preload
