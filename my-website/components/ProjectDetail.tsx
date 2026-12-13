@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, CodeXml } from "lucide-react";
 import type { Project } from "@/lib/data";
 import TagList from "./TagList";
 import Navbar from "./Navbar";
@@ -9,7 +10,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="portfolio-page">
-        <Link href="/projects" className="portfolio-link">← All projects</Link>
+        <Link href="/projects" className="portfolio-link icon-link"><ArrowLeft className="icon" /> All projects</Link>
         <p className="mt-14 mb-3 text-muted">{project.type}</p>
         <h1 className="portfolio-title">{project.title}</h1>
         <p className="mt-7 max-w-[54ch] text-xl leading-relaxed">{project.description}</p>
@@ -24,8 +25,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </section>
         </div>
         <div className="mt-12 flex flex-wrap gap-6">
-          {project.githubUrl && <a className="portfolio-link" href={project.githubUrl}>View source on GitHub ↗</a>}
-          {project.liveUrl && <a className="portfolio-link" href={project.liveUrl}>Open live project ↗</a>}
+          {project.githubUrl && <a className="portfolio-link icon-link" href={project.githubUrl}><CodeXml className="icon" /> View source on GitHub</a>}
+          {project.liveUrl && <a className="portfolio-link icon-link" href={project.liveUrl}>Open live project <ArrowUpRight className="icon" /></a>}
         </div>
       </main>
       <Footer />

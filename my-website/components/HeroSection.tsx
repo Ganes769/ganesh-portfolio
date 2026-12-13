@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown, MapPin } from "lucide-react";
 import { heroPortrait } from "@/lib/data";
 import styles from "./HeroSection.module.css";
 
@@ -7,7 +8,7 @@ export default function HeroSection() {
   return (
     <section className={styles.hero} data-section="hero" aria-labelledby="hero-title">
       <p className={styles.role}>
-        Software Engineer <span aria-hidden="true">|</span> London, UK
+        <MapPin className="icon" /> London, UK
       </p>
 
       <h1 id="hero-title" className={styles.title}>
@@ -26,10 +27,10 @@ export default function HeroSection() {
 
       <div className={styles.intro}>
         <p>
-          I build web and mobile apps, APIs, and AI tools. My recent work connects
-          developers to their code and AI agents to the products they use.
+          I build web and mobile apps, APIs, and AI tools, with hands-on
+          experience in LLMs, RAG, and MCP servers for AI agents.
         </p>
-        <Link href="#work">See my work</Link>
+        <Link href="#work" className="icon-link">See my work <ArrowDown className="icon" /></Link>
       </div>
     </section>
   );

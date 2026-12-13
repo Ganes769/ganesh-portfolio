@@ -1,10 +1,10 @@
 .heading {
-  max-inline-size: 18em;
+  max-inline-size: 20em;
   margin-bottom: clamp(32px, 3.5vw, 96px);
   font-size: clamp(32px, 2.52vw, 96px);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -.055em;
+  letter-spacing: -.035em;
 }
 
 .row {
@@ -14,19 +14,18 @@
   align-items: start;
   padding-block: clamp(24px, 2.1vw, 64px);
   border-bottom: 1px solid rgb(46 42 20 / 18%);
-  font-size: clamp(15px, .91vw, 28px);
-  line-height: 1.35;
-  letter-spacing: -.015em;
+  font-size: clamp(16px, 1.1vw, 28px);
+  line-height: 1.5;
 }
 
-.copy h3 { font-size: 1.5em; line-height: 1.12; font-weight: 600; letter-spacing: -.035em; }
+.copy h3 { font-size: 1.5em; line-height: 1.12; font-weight: 600; letter-spacing: -.02em; }
 .copy p { max-width: 34em; margin-top: .7em; color: var(--muted); text-wrap: pretty; }
 .tags { align-self: center; }
-.symbol { width: 2em; height: 1.7em; color: var(--muted); }
+.symbol { align-self: center; justify-self: end; width: 2em; height: 2em; color: var(--orange); }
 
 @media (max-width: 700px) {
   .heading { font-size: clamp(30px, 6.6vw, 40px); margin-bottom: 24px; }
   .row { grid-template-columns: minmax(0, 1fr) 1.8em; }
-  .symbol { grid-area: 1 / 2; }
+  .symbol { grid-area: 1 / 2; align-self: start; }
   .tags { grid-column: 1 / -1; }
 }

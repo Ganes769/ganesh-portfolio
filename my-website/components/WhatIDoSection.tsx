@@ -1,13 +1,10 @@
+import { BrainCircuit, Database, MonitorSmartphone } from "lucide-react";
 import { services } from "@/lib/data";
 import RevealOnView from "./RevealOnView";
 import TagList from "./TagList";
 import styles from "./Services.module.css";
 
-const iconPaths = [
-  "M15 2 3 14h8l-2 8 12-13h-8z",
-  "M1 12s4-6 11-6 11 6 11 6-4 6-11 6S1 12 1 12z M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0z",
-  "m9 5-7 7 7 7 M15 5l7 7-7 7",
-];
+const icons = [MonitorSmartphone, Database, BrainCircuit];
 
 export default function WhatIDoSection() {
   return (
@@ -19,19 +16,19 @@ export default function WhatIDoSection() {
         </RevealOnView>
       </h2>
 
-      {services.map(({ title, description, tags }, index) => (
+      {services.map(({ title, description, tags }, index) => {
+        const Icon = icons[index];
+        return (
         <article key={title} className={styles.row}>
           <div className={styles.copy}>
             <h3><RevealOnView>{title}</RevealOnView></h3>
             <p><RevealOnView>{description}</RevealOnView></p>
           </div>
           <TagList items={tags} label={`${title} technologies`} className={styles.tags} />
-          <svg className={styles.symbol} viewBox="0 0 24 24" aria-hidden="true" fill="none"
-            stroke="currentColor" strokeWidth="1.6" strokeDasharray="1.6 .65" strokeLinejoin="round">
-            <path d={iconPaths[index]} />
-          </svg>
+          <Icon className={styles.symbol} strokeWidth={1.5} />
         </article>
-      ))}
+        );
+      })}
     </section>
   );
 }

@@ -12,7 +12,7 @@
 
 .art {
   position: absolute;
-  inset: .22vw 0 0;
+  inset: 0;
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(to right, transparent 75.9%, var(--cream) 75.9%);
@@ -32,6 +32,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: .5em 1.55em;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -51,21 +52,19 @@
   font-size: clamp(2rem, 4.4vw, 12rem);
   font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -.06em;
+  letter-spacing: -.045em;
 }
 
 .intro {
   margin-top: 7.25svh;
-  width: clamp(17rem, 22.4vw, 48rem);
-  font-size: clamp(1rem, .9vw, 2rem);
-  font-weight: 450;
-  line-height: 1.36;
-  letter-spacing: -.015em;
+  width: clamp(17rem, 25vw, 48rem);
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.1vw, 2rem);
+  line-height: 1.5;
 }
 
 .links {
   margin-top: 1.5em;
-  font-size: .92em;
 }
 
 .page a:is(:hover, :focus-visible) {
@@ -116,7 +115,7 @@
 
   .socials { padding: 5.5rem 5vw 0; }
   .details { width: 100%; padding: clamp(3rem, 9svh, 6rem) 5vw 2rem; }
-  .email { max-width: 100%; font-size: 7.55vw; overflow-wrap: anywhere; }
+  .email { max-width: 100%; font-size: 7.2vw; overflow-wrap: anywhere; }
   .intro { margin-top: 2rem; width: min(100%, 38ch); }
 
   .art {

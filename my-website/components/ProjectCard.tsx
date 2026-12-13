@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import TagList from "./TagList";
 import RevealOnView from "./RevealOnView";
@@ -14,16 +15,16 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   return (
     <Link href={`/projects/${project.slug}`} className="project-card group block min-w-0 self-start">
       <div className={`project-cover flex w-full min-h-44 flex-col justify-between gap-8 p-[clamp(24px,3vw,70px)] aspect-[1.7] ${covers[index % covers.length]}`}>
-        <div className="flex items-center justify-between gap-3 text-sm font-medium">
+        <div className="flex items-center justify-between gap-3 font-medium">
           {project.type}
-          <span aria-hidden="true" className="text-2xl motion-safe:transition-transform group-hover:translate-x-1">↗</span>
+          <ArrowRight className="size-6 motion-safe:transition-transform group-hover:translate-x-1" strokeWidth={1.75} />
         </div>
-        <h3 className="break-words text-[clamp(28px,4vw,76px)] font-semibold leading-none tracking-[-.056em]">
+        <h3 className="break-words text-[clamp(28px,3.8vw,72px)] font-semibold leading-[1.04] tracking-[-.035em]">
           {project.title}
         </h3>
       </div>
       <div className="pt-4">
-        <p className="max-w-[40ch] font-medium leading-snug"><RevealOnView>{project.tagline}</RevealOnView></p>
+        <p className="max-w-[44ch] text-pretty text-lg font-medium leading-snug"><RevealOnView>{project.tagline}</RevealOnView></p>
         <TagList items={project.technologies.slice(0, 4)} label={`${project.title} technologies`} className="mt-3" />
       </div>
     </Link>

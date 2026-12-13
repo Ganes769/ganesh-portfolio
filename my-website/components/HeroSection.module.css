@@ -15,14 +15,13 @@
 
 .role, .intro {
   z-index: 2;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -.1px;
-  line-height: 1.35;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  line-height: 1.45;
 }
 
 .role { top: 4.9%; }
-.role span { margin-inline: .32em; }
+.role { display: flex; align-items: center; gap: .4em; }
 
 .title {
   top: 13%;
@@ -56,8 +55,8 @@
   pointer-events: none;
 }
 
-.intro { top: max(71%, calc(24% + 30vw)); width: min(25%, 420px); }
-.intro a { display: inline-block; margin-top: .9em; color: #b23811; font-weight: 600; letter-spacing: .02em; line-height: 1.33; }
+.intro { top: max(71%, calc(24% + 30vw)); width: min(25%, 420px); font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+.intro a { margin-top: .9em; color: #b23811; font-weight: 600; line-height: 1.33; }
 .intro a:hover, .intro a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (min-width: 701px) and (max-width: 1199px) {
@@ -90,7 +89,7 @@
     max-width: none;
     margin: -37vw -3vw 0 0;
   }
-  .intro { width: min(100%, 29em); padding-top: 40px; font-size: 16px; }
+  .intro { width: min(100%, 29em); padding-top: 40px; font-size: 1.0625rem; line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

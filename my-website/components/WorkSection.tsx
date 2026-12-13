@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import RevealOnView from "./RevealOnView";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/lib/data";
@@ -12,22 +13,15 @@ export default function WorkSection() {
         {/* Header row */}
         <div className="flex items-end justify-between gap-4 mb-12">
           <div>
-            <h2
-              className="text-dark font-semibold"
-              style={{
-                fontSize: "clamp(32px, 4.5vw, 56px)",
-                letterSpacing: "-0.03em",
-                lineHeight: 1.1,
-              }}
-            >
-              <RevealOnView>Selected projects.</RevealOnView>
+            <h2 className="section-title">
+              <RevealOnView>Selected projects</RevealOnView>
             </h2>
           </div>
           <Link
             href="/projects"
-            className="portfolio-link shrink-0 text-sm"
+            className="portfolio-link icon-link shrink-0"
           >
-            See all →
+            See all <ArrowRight className="icon" />
           </Link>
         </div>
 

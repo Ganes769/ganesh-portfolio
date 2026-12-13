@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight, Download, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { heroPortrait, profile, socialLinks } from "@/lib/data";
 import styles from "./Contact.module.css";
@@ -11,7 +12,7 @@ export default function ContactPage() {
       <Navbar variant="contact" />
       <main id="main-content" tabIndex={-1} className={styles.page}>
         <nav className={styles.socials} aria-label="Social profiles">
-          {socialLinks.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+          {socialLinks.map(link => <a key={link.href} href={link.href} className="icon-link">{link.label} <ArrowUpRight className="icon" /></a>)}
         </nav>
 
         <div className={styles.details}>
@@ -26,8 +27,8 @@ export default function ContactPage() {
               hybrid, and on-site teams.
             </p>
             <div className={styles.links}>
-              <a href={profile.phoneHref}>{profile.phone}</a>
-              <a href={profile.cv} download>Download CV <span aria-hidden="true">↓</span></a>
+              <a href={profile.phoneHref} className="icon-link"><Phone className="icon" /> {profile.phone}</a>
+              <a href={profile.cv} download className="icon-link"><Download className="icon" /> Download CV</a>
             </div>
           </div>
         </div>

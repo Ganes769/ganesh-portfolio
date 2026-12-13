@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { navLinks, profile } from "@/lib/data";
 import styles from "./HeroNavigation.module.css";
@@ -17,7 +18,7 @@ export default function Navbar({ variant = "bar" }: { variant?: "bar" | "home" |
       aria-haspopup="dialog" aria-controls={menuId} aria-expanded={open}
       onClick={() => { menu.current?.showModal(); setOpen(true); }}
     >
-      <span aria-hidden="true" />
+      <Menu strokeWidth={2.25} />
     </button>
   );
 
@@ -38,8 +39,8 @@ export default function Navbar({ variant = "bar" }: { variant?: "bar" | "home" |
         </nav>
       ) : (
         <nav className={styles.bar} aria-label="Main navigation">
-          <div className={styles.identity}>{toggle}<Link href="/">© {profile.name}</Link></div>
-          <Link href="/contact">Reach out</Link>
+          <div className={styles.identity}><Link href="/">© {profile.name}</Link></div>
+          <div className={styles.actions}><Link href="/contact">Reach out</Link>{toggle}</div>
         </nav>
       )}
 
@@ -54,7 +55,9 @@ export default function Navbar({ variant = "bar" }: { variant?: "bar" | "home" |
       >
         <div className={styles.menuTop}>
           <Link href="/" onClick={close}>© {profile.name}</Link>
-          <button type="button" className={styles.close} onClick={close} aria-label="Close navigation menu" />
+          <button type="button" className={styles.close} onClick={close} aria-label="Close navigation menu">
+            <X strokeWidth={2.25} />
+          </button>
         </div>
         <nav aria-label="Portfolio pages" className={styles.menuLinks}>
           {navLinks.map(link => <Link key={link.href} href={link.href} onClick={close}>{link.label}</Link>)}
